@@ -385,6 +385,35 @@ input[type=text],input[type=tel],select,.long{font-weight:500}
             </div>
             <input type="text" id="jobEtc" aria-label="직업 직접 입력" placeholder="직업을 적어 주세요" maxlength="20" hidden>
           </fieldset>
+          <div class="field">
+            <label for="height">키</label>
+            <select id="height"><option value="">선택해 주세요</option></select>
+          </div>
+          <fieldset class="field">
+            <legend>음주</legend>
+            <div class="chips jobs">
+              <label class="chip"><input type="radio" name="drink" value="안 마셔요"><span>안 마셔요</span></label>
+              <label class="chip"><input type="radio" name="drink" value="주1회"><span>주1회</span></label>
+              <label class="chip"><input type="radio" name="drink" value="월 2~3회"><span>월 2~3회</span></label>
+              <label class="chip"><input type="radio" name="drink" value="월 1회"><span>월 1회</span></label>
+              <label class="chip"><input type="radio" name="drink" value="2~3달에 한번"><span>2~3달에 한번</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="field">
+            <legend>종교</legend>
+            <div class="chips jobs">
+              <label class="chip"><input type="radio" name="religion" value="무교"><span>무교</span></label>
+              <label class="chip"><input type="radio" name="religion" value="기독교"><span>기독교</span></label>
+              <label class="chip"><input type="radio" name="religion" value="천주교"><span>천주교</span></label>
+              <label class="chip"><input type="radio" name="religion" value="불교"><span>불교</span></label>
+              <label class="chip"><input type="radio" name="religion" value="기타"><span>기타</span></label>
+            </div>
+            <input type="text" id="religionEtc" aria-label="종교 직접 입력" placeholder="종교를 적어 주세요" maxlength="20" hidden>
+          </fieldset>
+          <div class="field">
+            <label for="mbti">MBTI</label>
+            <select id="mbti"><option value="">선택해 주세요</option></select>
+          </div>
           <fieldset class="field">
             <legend>거주 또는 근무 지역</legend>
             <p class="hint"><span class="nw">만나기 편한 지역을 모두 골라 주세요</span></p>
@@ -620,9 +649,9 @@ input[type=text],input[type=tel],select,.long{font-weight:500}
         <p class="kk-mine">내 메시지 <code id="kkMsg"></code></p>
         <button type="button" class="btn" id="kkCopy">메시지 복사하기</button>
         <a class="btn kk-go" href="https://pf.kakao.com/_wkCzX/chat" target="_blank" rel="noopener">리턴투미 채널로 메시지 보내기</a>
-        <p class="kk-after">프로필 제작까지는<br>영업일 기준 1~2일 가량 소요될 수 있어요<br>완성되면 카카오톡으로<br>나만의 매칭 페이지를 보내 드려요</p>
+        <p class="kk-after">지금 프로필을 만들고 있어요<br>제작까지 몇 시간~하루 정도<br>시간이 소요될 수 있어요<br>제작 후 카카오채널로<br>나만의 매칭 페이지를 보내드려요</p>
       </div>
-      <!-- 프로필 미리보기는 숨김: 신청 직후 보이면 기계가 바로 만든 티가 남 (매칭 페이지는 24시간 뒤 알림톡) -->
+      <!-- 프로필 미리보기는 숨김: 신청 직후 보이면 기계가 바로 만든 티가 남 (매칭 페이지는 1시간 뒤 알림톡) -->
       <p class="lead" style="margin-top:16px" hidden>상대에게는 이렇게 보여요</p>
       <div class="profile" id="profile" hidden>
         <p class="pf-head"><b id="pfName"></b><span id="pfMeta"></span></p>
@@ -723,13 +752,17 @@ function show(step){[1,2,3].forEach(i=>{$('step'+i).hidden=step!==i;$('h'+i).cla
   $('stepLabel').textContent=`3단계 중 ${step}단계`;$('apply').scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});}
 // 시안 미리보기(ENDPOINT 비어 있음)에서는 빈칸이어도 다음 단계로 넘어감. 배포본은 그대로 검사
 $('next').onclick=()=>{if(!ENDPOINT)return show(2);
-  const miss=[!$('name').value.trim()&&'닉네임',!val('gender')&&'성별',!$('year').value&&'출생 연도',!val('job')&&'직업군',val('job')==='기타'&&!$('jobEtc').value.trim()&&'직업',!vals('region').length&&!document.querySelector('.grp:checked')&&'거주 또는 근무 지역',...[...document.querySelectorAll('.grp:checked')].map(g=>!document.querySelector(`[data-sub="${g.dataset.grp}"] input:checked`)&&g.dataset.grp+' 지역'),(!$('wantFrom').value||!$('wantTo').value)&&'상대 나이'].filter(Boolean);
+  const miss=[!$('name').value.trim()&&'닉네임',!val('gender')&&'성별',!$('year').value&&'출생 연도',!val('job')&&'직업군',val('job')==='기타'&&!$('jobEtc').value.trim()&&'직업',!$('height').value&&'키',!val('drink')&&'음주',!val('religion')&&'종교',val('religion')==='기타'&&!$('religionEtc').value.trim()&&'종교',!$('mbti').value&&'MBTI',!vals('region').length&&!document.querySelector('.grp:checked')&&'거주 또는 근무 지역',...[...document.querySelectorAll('.grp:checked')].map(g=>!document.querySelector(`[data-sub="${g.dataset.grp}"] input:checked`)&&g.dataset.grp+' 지역'),(!$('wantFrom').value||!$('wantTo').value)&&'상대 나이'].filter(Boolean);
   const short=!miss.length&&$('name').value.trim().length<4;
   $('err1').textContent=miss.length?miss.join(', ')+'을(를) 입력해 주세요':short?'닉네임은 4글자 이상으로 써 주세요':'';
   if(!miss.length&&!short)show(2);};
 // 직업군 '기타'를 고르면 직접 적는 칸을 보여 줌. 상대에게는 적은 직업이 보임
 document.querySelectorAll('input[name=job]').forEach(r=>r.addEventListener('change',()=>{
   const etc=val('job')==='기타';$('jobEtc').hidden=!etc;if(etc)$('jobEtc').focus();else $('jobEtc').value='';}));
+for(let h=145;h<=200;h++)$('height').add(new Option(h+'cm',h));
+['ISTJ','ISFJ','INFJ','INTJ','ISTP','ISFP','INFP','INTP','ESTP','ESFP','ENFP','ENTP','ESTJ','ESFJ','ENFJ','ENTJ','모르겠어요'].forEach(m=>$('mbti').add(new Option(m,m)));
+document.querySelectorAll('input[name=religion]').forEach(r=>r.addEventListener('change',()=>{  // 종교 '기타'도 직업처럼 직접 적기
+  const etc=val('religion')==='기타';$('religionEtc').hidden=!etc;if(etc)$('religionEtc').focus();else $('religionEtc').value='';}));
 const jobLabel=()=>val('job')==='기타'&&$('jobEtc').value.trim()||val('job');
 // 필수 동의: '모두 동의' 하나로 5개를 함께 체크, 하나라도 끄면 '모두 동의'도 꺼짐
 const REQ=['adult','unverified','agree','share','notify'];
@@ -839,7 +872,7 @@ $('apply').addEventListener('submit',async e=>{e.preventDefault();
   const a=+$('wantFrom').value,b=+$('wantTo').value;
   try{
     // text/plain 본문이라 Apps Script가 CORS 사전 요청 없이 받음
-    const res=await fetch(ENDPOINT,{method:'POST',body:JSON.stringify({form:'easy',name:$('name').value.trim(),gender:val('gender'),job:val('job'),jobEtc:$('jobEtc').value.trim(),year:$('year').value,region:vals('region'),
+    const res=await fetch(ENDPOINT,{method:'POST',body:JSON.stringify({form:'easy',name:$('name').value.trim(),gender:val('gender'),job:val('job'),jobEtc:$('jobEtc').value.trim(),year:$('year').value,height:$('height').value,drink:val('drink'),religion:val('religion'),religionEtc:$('religionEtc').value.trim(),mbti:$('mbti').value,region:vals('region'),
       wantMin:Math.min(a,b),wantMax:Math.max(a,b),values:VALUES.map(val),intro:$('intro').value.trim(),profile:profile(),photos:val('myPhoto')==='등록'?photos.map(p=>p.split(',')[1]):[],share:$('share').checked,photoNeed:val('myPhoto')==='등록'?'필수':'무관',myPhoto:val('myPhoto'),photoShare:$('photoShare').checked,aiFix:val('myPhoto')==='등록'&&$('aiFix').checked,
       channel:'휴대폰',contact:c,kakao,adult:$('adult').checked,unverified:$('unverified').checked,agree:$('agree').checked,notify:$('notify').checked,
       website:$('website').value,ref:location.search.slice(0,200)})});

@@ -114,12 +114,17 @@ section{display:flex;flex-direction:column;gap:14px}
 .ph img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .ph i{position:absolute;inset:0;background-repeat:repeat;background-size:90px 54px;pointer-events:none}
 /* 앱 전환·다른 창으로 갈 때 사진을 흐림 (최근 앱 화면·화면 공유에 사진이 덜 남게). shortcut: 캡처 자체는 웹에서 못 막음 */
-.ph.hold{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:pointer}
+.ph.hold{-webkit-tap-highlight-color:transparent;outline:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:pointer}
 .ph.hold img{filter:blur(16px);transform:scale(1.08);transition:filter .12s,transform .12s}
 .ph.hold.peek img{filter:none;transform:none}
 .ph .hint{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:12px;font-weight:600;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.35);pointer-events:none}
 .ph.peek .hint{opacity:0}
-body.away .ph img{filter:blur(22px)!important}
+body.away .ph img,body.away .ph-big img{filter:blur(22px)!important}
+/* 누르는 동안 화면을 거의 채우게 크게 (pointer-events 없음: 손가락은 아래 사진 칸에 그대로) */
+.ph-big{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:rgba(20,10,15,.82);pointer-events:none}
+.ph-big .ph-in{position:relative;border-radius:14px;overflow:hidden;line-height:0}
+.ph-big img{display:block;max-width:94vw;max-height:92vh;width:auto;height:auto;-webkit-user-select:none;user-select:none}
+.ph-big i{position:absolute;inset:0;background-repeat:repeat;background-size:90px 54px}
 .sr{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .consent{display:flex;gap:10px;align-items:flex-start;font-size:14px}
 .pedit{display:flex;flex-direction:column;gap:10px}
@@ -136,7 +141,7 @@ textarea.pf-in{resize:vertical}
 .steps b{display:grid;place-items:center;width:26px;height:26px;margin:0 auto 3px;border-radius:50%;font-size:12px;background:var(--blush);color:var(--rose-dk)}
 .steps .on{color:var(--rose-dk);font-weight:700}.steps .on b{background:var(--grad);color:#fff}
 .timer{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 8px;margin:0;padding:10px 12px;border-radius:16px;background:#FFF1F5;color:var(--rose-dk);font-size:13px;text-align:center}
-.timer .t{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.02em}.timer .why{flex-basis:100%;font-size:min(11px,2.85vw);letter-spacing:-.02em;opacity:.8;white-space:pre;line-height:1.5;overflow:hidden;text-overflow:ellipsis}
+.timer .t{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.02em}.timer .why{flex-basis:100%;font-size:min(11px,2.85vw);letter-spacing:-.02em;opacity:.8;white-space:pre;line-height:1.5;overflow:hidden;text-overflow:ellipsis}.timer .rule{flex-basis:100%;font-size:min(10px,2.6vw);opacity:.6;letter-spacing:-.02em}
 .timer.soon{background:#FFE4E4;color:#D7263D}
 /* 3D 자명종: 초침이 1초마다 째깍, 6시간 안 남으면 따르릉 흔들림 */
 .clock{width:40px;height:40px;flex:none;filter:drop-shadow(0 5px 6px rgba(220,80,110,.3))}
@@ -274,12 +279,13 @@ function card(c,action){
   const note=c.photoState?{'없음':'내 사진: 아직 없어요','확인 중':'내 사진: 매니저가 확인하고 있어요','새 사진 확인 중':'새 사진: 매니저가 확인하고 있어요\n그동안은 이전 사진이 보여요','공개 중':'내 사진: 사진을 공개한 회원에게 보여요'}[c.photoState]
     :c.photos.length?'사진 캡처·유포 시 이용이 제한돼요':c.photo?'사진은 내 사진을 공개하면 볼 수 있어요':'';
   const more=el('details',{className:'more'},el('summary',{textContent:'더 보기'}),
-    c.photos.length&&el('div',{className:'photos'},...c.photos.map(src=>ph(src,c.name+'님 사진',!c.photoState))),
+    c.photos.length&&el('div',{className:'photos'},...c.photos.map(src=>ph(src,c.name+'님 사진',true))),
     el('div',{className:'pf-style'},...styleLines(c.values)),
     c.profile&&el('dl',{className:'pf-more'},...['성격','취미·관심사','연애 가치관','매력 포인트'].flatMap((k,i)=>c.profile[i]?[el('dt',{textContent:k}),el('dd',{textContent:c.profile[i]})]:[])),
     note&&el('p',{className:'pf-photo',textContent:note}));
   const box=el('div',{className:c.until?'box hot':'box'},
-    el('p',{className:'pf-head'},el('b',{textContent:c.name}),el('span',{textContent:[String(c.year).slice(2)+'년생',c.job,c.regions].filter(Boolean).join(' · ')})),
+    el('p',{className:'pf-head'},el('b',{textContent:c.name}),el('span',{textContent:[String(c.year).slice(2)+'년생',c.job,c.regions].filter(Boolean).join(' · ')}),
+      el('span',{textContent:[c.height&&c.height+'cm',c.mbti!=='모르겠어요'&&c.mbti,c.religion,c.drink&&'음주 '+c.drink].filter(Boolean).join(' · ')})),
     c.intro&&el('p',{className:'pf-intro',textContent:c.intro}),more,
     // 추천·질문 카드엔 사진이 없어 '왜 사진이 없지?' 하지 않게 '더 보기' 바로 밑에 안내
     action&&!c.answers&&!c.photoState&&!c.photos.length&&el('p',{className:'pf-photo',style:'text-align:center;margin:2px 0 0;white-space:nowrap;font-size:clamp(12px,3.8vw,14px);font-weight:600;color:var(--rose-dk)',textContent:'🖼️ 사진은 질문이 다 오고 가면 볼 수 있어요!'}));
@@ -294,7 +300,8 @@ function left(until){const ms=new Date(until)-Date.now();if(ms<=0)return '응답
 const WHY={reply:'12시간 안에 답장을 보내 주세요',last:'12시간 안에 마지막 답장을 보내 주세요',pick:"'만나보고 싶어요'나 '패스'를 골라 주세요",wait:'상대가 12시간 안에 답장하지 않으면'};
 function timer(until,kind='reply'){const t=el('b',{className:'t',textContent:left(until)});
   const p=el('p',{className:'timer'+(new Date(until)-Date.now()<2*36e5?' soon':'')},el('span',{className:'clock',innerHTML:CLOCK}),t,
-    el('span',{className:'why',textContent:WHY[kind]+(kind==='wait'?'\n':'\n시간이 지나면 ')+'마음이 닿을 수 없어요'}));p.dataset.until=until;return p;}
+    el('span',{className:'why',textContent:WHY[kind]+(kind==='wait'?'\n':'\n시간이 지나면 ')+'마음이 닿을 수 없어요'}),
+    kind!=='wait'&&el('span',{className:'rule',textContent:'내 차례 기한을 2번 넘기면 새 소개가 멈춰요'}));p.dataset.until=until;return p;} // 서버 LATE_MAX와 같은 횟수
 setInterval(()=>document.querySelectorAll('.timer').forEach(p=>{p.querySelector('.t').textContent=left(p.dataset.until);p.classList.toggle('soon',new Date(p.dataset.until)-Date.now()<2*36e5);}),1e3);
 function likeBtn(c){
   const b=el('button',{type:'button',className:'btn',textContent:'만나보고 싶어요'});
@@ -533,10 +540,12 @@ function wm(){
   const svg=`<svg xmlns='http://www.w3.org/2000/svg' width='90' height='54'><text x='45' y='31' text-anchor='middle' transform='rotate(-22 45 27)' font-family='Gowun Dodum,sans-serif' font-size='9' fill='#fff' fill-opacity='.2'>${esc(viewer)}</text></svg>`;
   return el('i',{'aria-hidden':'true',style:`background-image:url("data:image/svg+xml,${encodeURIComponent(svg)}")`});
 }
-// 사진 한 장: hold면 흐리게 두고 누르고 있는 동안만 선명하게 (한 손으로 누른 채 캡처하기 번거롭게). 내 사진은 그냥 보임
+// 사진 한 장: hold면 흐리게 두고 누르고 있는 동안만 선명하게 (한 손으로 누른 채 캡처하기 번거롭게). 내 사진도 똑같이
 function ph(src,alt,hold){
   const box=el('div',{className:hold?'ph hold':'ph'},el('img',{src,alt,draggable:false}),wm(),hold&&el('b',{className:'hint',textContent:'누르면 보여요'}));
-  if(hold){const on=v=>e=>{if(v)e.preventDefault();box.classList.toggle('peek',v);};
+  if(hold){let big;const on=v=>e=>{if(v)e.preventDefault();box.classList.toggle('peek',v);
+      if(v&&!big)document.body.append(big=el('div',{className:'ph-big','aria-hidden':'true'},el('div',{className:'ph-in'},el('img',{src,alt:'',draggable:false}),wm())));
+      if(!v&&big){big.remove();big=null;}};
     box.addEventListener('pointerdown',on(true));['pointerup','pointercancel','pointerleave'].forEach(k=>box.addEventListener(k,on(false)));
     box.oncontextmenu=e=>e.preventDefault();}
   return box;
@@ -635,7 +644,7 @@ function render(d){
   // 질문을 주고받는 중(보냄·받음·답장 대기)엔 새 분을 소개하지 않음. 매칭·패스·12시간 마감으로 끝나면 다시 하루 1명
   const talking=d.waiting||d.likedMe.length||d.answered.length||d.replied.length||d.decide.length; // 상대가 패스해 끝난 대화도 내가 답할 때까진 대화 중처럼
   if(d.confirmed&&!m)v.append(sec('나와 잘 맞는 분',...(d.candidates.length?d.candidates.map(c=>{const b=card(noPic(c),askBtn(c));if(c.near)b.prepend(el('p',{className:'passnote',style:'font-size:clamp(10px,3.4vw,12px)',textContent:'희망 조건과 가장 가까운 분을 소개해 드려요'}));b.append(el('p',{className:'passnote',style:'white-space:pre;font-size:clamp(10px,3.4vw,12px)',textContent:'한 번 패스하면 다시는 이 프로필을 볼 수 없어요\n신중히 선택해 주세요!'}));return b;})
-    :[el('p',{className:'box muted',style:'white-space:pre-line;text-align:center',textContent:opens?`지금은 좋은 분들을 모으고 있어요\n${opens}부터 소개해 드려요`:d.nextAt?'24시간 후에 다음 분을 소개해 드려요\n\n새로운 인연이 오면 알려드릴게요 :)':'지금은 소개해 드릴 분이 없어요\n새로운 인연이 오면 알려드릴게요 :)'})]),
+    :[el('p',{className:'box muted',style:'white-space:pre-line;text-align:center',textContent:opens?`지금은 좋은 분들을 모으고 있어요\n${opens}부터 소개해 드려요`:d.rest?'답장 기한을 2번 넘겨 새 소개를 쉬고 있어요\n다른 분이 질문을 보내면 알려드릴게요':d.nextAt?'24시간 후에 다음 분을 소개해 드려요\n\n새로운 인연이 오면 알려드릴게요 :)':'지금은 소개해 드릴 분이 없어요\n새로운 인연이 오면 알려드릴게요 :)'})]),
     el('p',{className:'daily',style:'white-space:pre-line',textContent:(d.candidates.length?'패스하시면 24시간 뒤에 다음 분을 소개해 드려요\n':'')+'사진은 질문을 다 주고받으면 서로 보여요'})));
   // 사진 없는 회원: 사진 없는 분끼리만 소개돼 조건이 덜 맞을 수 있음 → 사진 등록 유도 (누르면 '내 프로필 · 사진'을 열고 사진 칸으로)
   if(d.confirmed&&!m&&!talking&&d.photoGroup==='none'){ // 사진은 소개 단계에서만 올릴 수 있어서 안내도 그때만
@@ -664,17 +673,17 @@ function demo(t){const c=document.createElement('canvas');c.width=300;c.height=4
     for(let px=0;px<=300;px+=30)x.lineTo(px,250+i*50+Math.sin(px/40+i*2+k)*22);x.lineTo(300,400);x.lineTo(0,400);x.fill();});
   x.fillStyle='rgba(255,255,255,.85)';x.font='15px "Gowun Dodum",sans-serif';x.textAlign='center';x.fillText(t,150,385);return c.toDataURL('image/jpeg',.9);}
 const SAMPLE={ok:true,confirmed:true,waiting:1,waitUntil:new Date(Date.now()+(9*60+8)*6e4).toISOString(),
-  answered:[{until:new Date(Date.now()+(7*60+25)*6e4).toISOString(),id:'M5',name:'주말빵집',gender:'남성',year:1992,job:'공무원',regions:'서울',values:['하루 몇 번','가까운 데 산책','인연이면 언제든','바로 대화'],intro:'주말마다 동네 빵집 투어해요',photo:true,photos:[demo('예시 사진'),demo('예시 사진')],profile:['다정함','베이킹, 산책','편안한 연애','성실함'],
+  answered:[{until:new Date(Date.now()+(7*60+25)*6e4).toISOString(),id:'M5',name:'주말빵집',gender:'남성',year:1992,job:'공무원',regions:'서울',height:176,drink:'주1회',religion:'천주교',mbti:'ENFP',values:['하루 몇 번','가까운 데 산책','인연이면 언제든','바로 대화'],intro:'주말마다 동네 빵집 투어해요',photo:true,photos:[demo('예시 사진'),demo('예시 사진')],profile:['다정함','베이킹, 산책','편안한 연애','성실함'],
     questions:[QUESTIONS[0],QUESTIONS[8],QUESTIONS[7],QUESTIONS[2],QUESTIONS[17]],
     questionsBack:[QUESTIONS[10],QUESTIONS[14],QUESTIONS[5],QUESTIONS[6],QUESTIONS[18]],
     answers:['오전엔 늦잠 자고 오후엔 동네 빵집 돌다가 한강 산책해요','같이 빵 만들기 클래스 들어 보고 싶어요','대화가 잘 통하는 거요\n작은 것도 이야기하는 사이가 좋아요','망원동 소금빵 집이요! 꼭 같이 가 보고 싶네요','요즘은 빵 만들기 자격증 따는 게 목표예요']}],
   me:{edit:{job:'간호사',regions:'서울, 경기·인천',regionDetail:'마포구',want:[1988,1994],kakao:'walk_92'},id:'M1',name:'퇴근후산책',gender:'여성',year:1992,job:'간호사',regions:'서울, 경기·인천',values:['하루 몇 번','가까운 데 산책','인연이면 언제든','바로 대화'],intro:'주말엔 자기계발하거나 한강 러닝하는 걸 좋아해요',photo:true,photoState:'공개 중',photos:[demo('내 사진')],profile:['긍정적, 잘 웃음','여행, 러닝, 독서','존중과 배려','잘 웃는 미소']},
-  matches:[{stage:'입금 안내',account:'토스뱅크 0000-0000-0000 (예금주 **우)',partner:{id:'M2',name:'한강러너',gender:'남성',year:1990,job:'대기업',regions:'서울',values:['하루 몇 번','가까운 데 산책','인연이면 언제든','잠깐 쉬고 대화'],intro:'퇴근 후 러닝 크루, 주말엔 맛집 탐방',photo:true,photos:[demo('예시 사진'),demo('예시 사진')],profile:['차분함','러닝, 맛집','함께 성장하는 연애','책임감']}}],
+  matches:[{stage:'입금 안내',account:'토스뱅크 0000-0000-0000 (예금주 **우)',partner:{id:'M2',name:'한강러너',gender:'남성',year:1990,job:'대기업',regions:'서울',height:181,drink:'월 1회',religion:'무교',mbti:'ISTJ',values:['하루 몇 번','가까운 데 산책','인연이면 언제든','잠깐 쉬고 대화'],intro:'퇴근 후 러닝 크루, 주말엔 맛집 탐방',photo:true,photos:[demo('예시 사진'),demo('예시 사진')],profile:['차분함','러닝, 맛집','함께 성장하는 연애','책임감']}}],
   replied:[{until:new Date(Date.now()+(1*60+42)*6e4).toISOString(),id:'M6',name:'산책하는고양이',gender:'남성',year:1990,job:'중견기업',regions:'경기·인천',values:['하루 한두 번','집에서 충전','천천히 생각','잠깐 쉬고 대화'],intro:'고양이랑 조용한 주말을 보내요',photo:true,photos:[demo('예시 사진')],profile:['차분함','독서, 고양이','편안한 연애','경청'],
     questions:[QUESTIONS[10],QUESTIONS[3],QUESTIONS[6],QUESTIONS[12],QUESTIONS[16]],
     answers:['카톡으로 자주 짧게 하는 게 편해요','가을이요\n걷기 좋고 하늘이 예뻐서요','고양이를 키우고 있어서 정말 좋아해요','잠깐 생각을 정리한 뒤에 차분하게 말하는 편이에요','일할 땐 꼼꼼한데 쉴 땐 많이 느긋해요']}],
   likedMe:[{questions:[QUESTIONS[1],QUESTIONS[15],QUESTIONS[12],QUESTIONS[9],QUESTIONS[19]],until:new Date(Date.now()+(5*60+42)*6e4).toISOString(),id:'M3',name:'책방주인',gender:'남성',year:1991,regions:'경기·인천',values:['하루 한두 번','집에서 충전','천천히 생각','시간을 충분히'],intro:'',photo:false,photos:[],profile:['다정함','독서, 커피','웃음이 많은 연애','리액션']}],
-  candidates:[{id:'M4',name:'캠핑좋아',gender:'남성',year:1993,job:'스타트업 대표',regions:'서울',values:['틈날 때마다','여행·액티비티','1~2년 안에','바로 대화'],intro:'캠핑 장비 욕심이 많아요',photo:true,photos:[demo('예시 사진')],profile:['활발함','캠핑, 여행','솔직한 연애','유머감각']}]};
+  candidates:[{id:'M4',name:'캠핑좋아',gender:'남성',year:1993,job:'스타트업 대표',regions:'서울',height:178,drink:'안 마셔요',religion:'무교',mbti:'ESTP',values:['틈날 때마다','여행·액티비티','1~2년 안에','바로 대화'],intro:'캠핑 장비 욕심이 많아요',photo:true,photos:[demo('예시 사진')],profile:['활발함','캠핑, 여행','솔직한 연애','유머감각']}]};
 // 예시 화면 전용: 단계별로 넘겨 보기 (실제 배포본은 ENDPOINT가 있어 안 보임)
 const SCENES=[
   ['① 추천·질문 고르기',d=>({...d,matches:[],likedMe:[],answered:[],replied:[],waiting:0})],
