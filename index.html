@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Pinyon+Script&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Pinyon+Script&display=swap"></noscript>
 <style>
-/* 한 칼럼 흐름: 조용한 히어로(꽃잎이 드물게 흩날림) → 약속 → 3단계 신청서(기본·연애 스타일·사진/연락) → 완료(내 카드 미리보기). 여백 많은 밝은 한 가지 테마 */
+/* 한 칼럼 흐름: 조용한 히어로(눈이 천천히 내림) → 약속 → 4단계 신청서(기본·연애 스타일·나에 대해·사진/연락) → 완료(내 카드 미리보기). 여백 많은 밝은 한 가지 테마 */
 :root{
   color-scheme:light;
   --bg:#FAF6F2; --ink:#2A2230; --muted:#8A7F86; --rose:#B85C6E; --rose-dk:#A24E60; --blush:#F5E8E8;
@@ -30,11 +30,12 @@
   --display:"Gowun Batang","Nanum Myeongjo",serif;
   --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
 }
-body{background:linear-gradient(180deg,#FDFAF7 0%,var(--bg) 40%,#F7EFEC 100%);background-color:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.7;overflow-x:hidden;word-break:keep-all}
+body{background:linear-gradient(180deg,#FDFAF7 0%,var(--bg) 40%,#F7EFEC 100%);background-color:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.7;overflow-x:hidden;word-break:keep-all}
 [hidden]{display:none!important}
 .btn:disabled{opacity:.6;cursor:wait}
-#petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-.page{position:relative;z-index:1;overflow-x:clip;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.hill{position:fixed;left:0;bottom:0;width:100%;height:60px;pointer-events:none;z-index:0}
+.page{position:relative;z-index:1;overflow-x:clip;padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}
 
 /* 히어로 */
 .hero{padding-block:72px 32px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
@@ -49,7 +50,7 @@ body{background:linear-gradient(180deg,#FDFAF7 0%,var(--bg) 40%,#F7EFEC 100%);ba
 .hero .script .gh path{fill:none;stroke:url(#gflow);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;animation:gdraw 8s ease-in-out infinite both}
 @keyframes gdraw{0%,42%{stroke-dashoffset:100;opacity:1}86%,93%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
 @media (prefers-reduced-motion:reduce){.hero .script .pen,.hero .script .txt,.hero .script .gh path{animation:none}}
-.hero h1{font-family:var(--display);font-weight:400;font-size:clamp(22px,6.6vw,36px);line-height:1.5;margin:0;letter-spacing:-.01em;text-wrap:balance}
+.hero h1{font-family:var(--display);font-weight:400;font-size:clamp(22px,7.19vw,38px);line-height:1.5;margin:0;letter-spacing:-.01em;text-wrap:balance}
 .hero h1 b{font-weight:700;white-space:nowrap}
 .nw{white-space:nowrap}
 /* "닿으면": 양끝에서 칠해진 형광펜이 가운데서 만남, 잠시 머문 뒤 사라지고 반복 */
@@ -59,67 +60,67 @@ body{background:linear-gradient(180deg,#FDFAF7 0%,var(--bg) 40%,#F7EFEC 100%);ba
 .touch::after{right:-.08em;border-radius:0 .2em .2em 0;transform-origin:right}
 @keyframes touch{0%,12%{transform:scaleX(0);opacity:1}45%,88%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
 @media (prefers-reduced-motion:reduce){.touch::before,.touch::after{animation:none}}
-.hero .lead{color:var(--muted);margin:0;font-size:15px}
-.hero .event{margin:4px 0 0;padding:10px 22px;border-radius:24px;background:var(--blush);color:var(--rose-dk);font-size:14px;line-height:1.5}
+.hero .lead{color:var(--muted);margin:0;font-size:17px}
+.hero .event{margin:4px 0 0;padding:10px 22px;border-radius:24px;background:var(--blush);color:var(--rose-dk);font-size:16px;line-height:1.5}
 .hero .event b{font-weight:700}
-.hero .event .free{font-size:17px;letter-spacing:.02em;background:linear-gradient(transparent 60%,#FFC9D6 60%)}
+.hero .event .free{font-size:19px;letter-spacing:.02em;background:linear-gradient(transparent 60%,#FFC9D6 60%)}
 .divider{width:1px;height:36px;background:linear-gradient(var(--gold),transparent);margin:6px 0}
 @keyframes ctaflow{from{background-position:0 0,0 0}to{background-position:0 0,300% 0}}
 
 /* 약속 */
 .vows{list-style:none;margin:28px auto 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);max-width:420px;width:100%}
-.vows li{display:flex;flex-direction:column;align-items:center;gap:4px;padding:0 6px;font-family:var(--display);font-size:14px;line-height:1.45;color:var(--ink)}
+.vows li{display:flex;flex-direction:column;align-items:center;gap:4px;padding:0 6px;font-family:var(--display);font-size:16px;line-height:1.45;color:var(--ink)}
 .vows li+li{border-left:1px solid var(--line)}
-.vows li b{font-family:var(--latin);font-style:italic;font-weight:400;font-size:20px;color:var(--rose)}
+.vows li b{font-family:var(--latin);font-style:italic;font-weight:400;font-size:22px;color:var(--rose)}
 /* 진행 방법: 아래 신청서 카드와 같은 흰 둥근 카드·그림자, 손글씨 제목, 그라데이션 번호 */
-.how{margin:28px auto 0;max-width:420px;width:100%;box-sizing:border-box;padding:28px 22px 22px;border-radius:28px;background:var(--paper);border:0;box-shadow:var(--shadow);text-align:center}
+.how{margin:28px auto 0;max-width:460px;width:100%;box-sizing:border-box;padding:28px 16px 22px;border-radius:28px;background:var(--paper);border:0;box-shadow:var(--shadow);text-align:center}
 .how-k{margin:0 auto;width:max-content;padding:0 .15em;font-family:var(--script);font-size:32px;line-height:1.15;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.how-s{margin:0;font-size:14px;color:var(--muted)}
-.how-t{margin:2px 0 18px;line-height:1.5;font-family:var(--display);font-weight:700;font-size:clamp(16px,5vw,20px);white-space:nowrap;color:var(--ink)}
+.how-s{margin:0;font-size:16px;color:var(--muted)}
+.how-t{margin:2px 0 18px;line-height:1.5;font-family:var(--display);font-weight:700;font-size:clamp(16px,5.45vw,22px);white-space:nowrap;color:var(--ink)}
 .how-t b{background:linear-gradient(transparent 60%,#FBD6E0 60%)}
 /* 진행 순서: 카드뉴스처럼 옆으로 넘김 (지금 카드는 가운데, 양옆 카드가 살짝 보이게) */
-.how-cards{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -22px;padding:4px 0 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.how-cards{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:4px 0 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .how-cards::-webkit-scrollbar{display:none}
 /* 양끝 여백: 첫 카드·마지막 카드도 가운데 오게 (8% 여백 - 카드 사이 간격 10px) */
 .how-cards::before,.how-cards::after{content:"";flex:0 0 calc(8% - 10px)}
 .how-cards:focus-visible{outline:2px solid var(--rose);outline-offset:-2px}
 .how-card{flex:0 0 84%;box-sizing:border-box;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px 14px 22px;border-radius:22px;background:linear-gradient(160deg,#FFF6F9,#FFE9EF);border:1.5px solid #F8D3DD;text-align:center}
-.how-n{font-size:12px;font-weight:700;letter-spacing:.08em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.how-n{font-size:14px;font-weight:700;letter-spacing:.08em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .how-n i{font-style:normal;opacity:.6}
 /* 실제 매칭 페이지 화면 (how/*.jpg, 고객 여정 me.html 장면을 찍은 것) */
 .how-img{display:block;width:min(200px,62%);height:auto;aspect-ratio:480/780;object-fit:cover;object-position:top;margin:6px 0 8px;border-radius:18px;border:5px solid #fff;box-shadow:0 10px 24px rgba(220,80,110,.18);background:#fff}
-.how-card strong{font-family:var(--display);font-size:18px;font-weight:700;color:var(--ink)}
-.how-d{font-size:clamp(12px,3.6vw,14px);line-height:1.6;color:var(--muted);word-break:keep-all}
+.how-card strong{font-family:var(--display);font-size:20px;font-weight:700;color:var(--ink)}
+.how-d{font-size:clamp(12px,3.92vw,16px);line-height:1.6;color:var(--muted);word-break:keep-all}
 .how-dots{display:flex;justify-content:center;gap:6px;margin-top:12px}
 .how-dots i{width:7px;height:7px;border-radius:999px;background:#FFD6E2;cursor:pointer;transition:width .25s,background .25s}
 .how-dots i.on{width:20px;background:var(--grad)}
-.how-swipe{margin:6px 0 0;font-size:12px;color:var(--muted)}
-.how-who{margin:16px 0 0;padding:12px 14px;border-radius:14px;background:#FFF1F5;font-size:clamp(11px,3.5vw,13px);line-height:1.6;color:var(--ink)}
+.how-swipe{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.how-who{margin:16px 0 0;padding:12px 14px;border-radius:14px;background:#FFF1F5;font-size:clamp(11px,3.82vw,15px);line-height:1.6;color:var(--ink)}
 .how-who b{color:var(--rose-dk)}
 
 /* 신청서 */
-.wrap{max-width:420px;margin:0 auto;padding-block:24px 56px;display:flex;flex-direction:column;gap:16px}
+.wrap{max-width:460px;margin:0 auto;padding-block:24px 56px;display:flex;flex-direction:column;gap:16px}
 .card{position:relative;margin-top:58px}
 form,.done{position:relative;z-index:1;background:var(--paper);border:1px solid rgba(205,180,138,.55);border-radius:20px;
-  box-shadow:0 30px 60px -40px rgba(80,40,60,.35);padding:56px 24px 32px}
+  box-shadow:0 30px 60px -40px rgba(80,40,60,.35);padding:56px 16px 32px}
 form{display:flex;flex-direction:column;gap:22px}
 .invite{text-align:center;display:flex;flex-direction:column;gap:4px}
 .invite .script{font-family:var(--script);font-size:38px;line-height:1.1;color:var(--rose)}
-.invite p{margin:0;font-family:var(--display);font-size:14px;color:var(--muted)}
+.invite p{margin:0;font-family:var(--display);font-size:16px;color:var(--muted)}
 /* 카드 위에 얹힌 작은 꽃다발 하나 */
 .floral{position:absolute;top:-62px;left:50%;width:150px;transform:translateX(-50%);pointer-events:none;z-index:2}
 .steps{display:flex;justify-content:center;gap:6px}
 .steps i{width:22px;height:2px;border-radius:2px;background:var(--line);transition:background .3s}
 .steps .on{background:var(--rose)}
-h2{font-family:var(--display);font-weight:700;font-size:20px;line-height:1.45;margin:0;text-align:center;text-wrap:balance}
+h2{font-family:var(--display);font-weight:700;font-size:22px;line-height:1.45;margin:0;text-align:center;text-wrap:balance}
 .stack{display:flex;flex-direction:column;gap:22px}
 .field{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;border:0;margin:0;padding:0;min-width:0}
-.field>label,.field>legend{font-family:var(--display);font-weight:700;font-size:15px;padding:0;margin:0 auto}
-.hint{font-size:13px;color:var(--muted);margin:-4px 0 2px}
+.field>label,.field>legend{font-family:var(--display);font-weight:700;font-size:17px;padding:0;margin:0 auto}
+.hint{font-size:15px;color:var(--muted);margin:-4px 0 2px}
 /* fieldset 제목(legend)은 flex gap을 안 받아서 설명이 붙음 → 출생 연도(label+설명)와 같은 간격으로 */
 .field>legend+.hint{margin-top:2px}
 /* 빈칸처럼 밑줄만 */
-input[type=text],input[type=tel],select{font-family:var(--display);font-size:19px;text-align:center;text-align-last:center;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:6px 4px;width:78%;box-sizing:border-box;transition:border-color .2s}
+input[type=text],input[type=tel],select{font-family:var(--display);font-size:21px;text-align:center;text-align-last:center;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:6px 4px;width:78%;box-sizing:border-box;transition:border-color .2s}
 input[type=text]:focus,input[type=tel]:focus,select:focus{border-bottom-color:var(--rose);outline:0}
 input::placeholder{color:rgba(138,127,134,.55)}
 input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,.chip input:focus-visible+span{outline:2px solid var(--rose);outline-offset:2px}
@@ -131,84 +132,86 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,.c
   background-origin:padding-box,border-box;background-clip:padding-box,border-box;background-size:100% 100%,300% 100%;animation:ctaflow 5s linear infinite}
 .chip span{display:block;border-radius:999px;padding:9px 24px;color:var(--muted);transition:color .2s}
 .chip input:checked+span{background-image:linear-gradient(var(--blush),var(--blush)),linear-gradient(90deg,var(--rose),#E3A08F,var(--gold),#E8A9B4,var(--rose));color:var(--rose-dk);font-weight:600}
-.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:16px}
 .consent input{width:18px;height:18px;margin-top:3px;accent-color:var(--rose);flex:none}
-details{font-size:13px;color:var(--muted)}
+details{font-size:15px;color:var(--muted)}
 details summary{cursor:pointer}
 details dl{margin:8px 0 0;display:grid;gap:6px}
 details dt{font-weight:600;color:var(--ink)}
 details dd{margin:0}
-.btn{font:inherit;font-weight:500;font-size:16px;letter-spacing:.04em;border-radius:999px;padding:13px;color:var(--ink);cursor:pointer;width:100%}
+.btn{font:inherit;font-weight:500;font-size:18px;letter-spacing:.04em;border-radius:999px;padding:13px;color:var(--ink);cursor:pointer;width:100%}
 .btn:hover{background-image:linear-gradient(var(--blush),var(--blush)),linear-gradient(90deg,var(--rose),#E3A08F,var(--gold),#E8A9B4,var(--rose))}
-.btn.ghost{background:transparent;border:0;animation:none;color:var(--muted);font-size:14px;padding:4px}
+.btn.ghost{background:transparent;border:0;animation:none;color:var(--muted);font-size:16px;padding:4px}
 @media (prefers-reduced-motion:reduce){.chip span,.btn{animation:none}}
-.err{color:var(--rose-dk);font-size:13px;min-height:1em;margin:0;text-align:center}
+.err{color:var(--rose-dk);font-size:15px;min-height:1em;margin:0;text-align:center}
 .done{text-align:center;display:flex;flex-direction:column;gap:12px;word-break:keep-all}
-.done .lead{color:var(--muted);margin:0;font-size:15px}
-footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:28px}
+.done .lead{color:var(--muted);margin:0;font-size:17px}
+footer{font-size:14px;color:var(--muted);text-align:center;padding-bottom:28px}
 footer span{font-family:var(--latin);letter-spacing:.24em;text-transform:uppercase}
 .panel{animation:rise .4s ease-out}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.panel{animation:none}}
 /* 긴 선택지는 세로로 한 줄씩, 상대 나이는 두 칸 나란히 */
 .chips.col{flex-direction:column;align-items:stretch;width:100%}
-.chips.col .chip span{padding:11px 16px;font-size:15px}
+.chips.col .chip span{padding:11px 16px;font-size:17px}
 .range{display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
 .range select{width:42%}
-.note{margin:0;padding:12px 14px;border-radius:14px;background:var(--blush);font-size:13px;line-height:1.6;color:var(--ink);text-align:left;display:flex;flex-direction:column;gap:10px}
+.note{margin:0;padding:12px 14px;border-radius:14px;background:var(--blush);font-size:15px;line-height:1.6;color:var(--ink);text-align:left;display:flex;flex-direction:column;gap:10px}
 .consents{display:flex;flex-direction:column;gap:12px}
 /* 사진 고르기: 실제 파일 칸은 숨기고 버튼 모양 라벨로 */
 .sr{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .photo-pick{display:flex;flex-direction:column;gap:10px}
-.photo-pick .btn{text-align:center;box-sizing:border-box;font-size:15px}
+.photo-pick .btn{text-align:center;box-sizing:border-box;font-size:17px}
 .thumbs{display:flex;gap:8px}
 .thumbs img{width:88px;height:88px;object-fit:cover;border-radius:10px}
-.pf-more{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:13px}
+.pf-more{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:15px}
 .pf-more dt{color:var(--muted)}
 .pf-more dd{margin:0}
 /* 완료 화면: 개인 매칭 페이지 링크 */
 .kakao{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:16px;background:var(--blush)}
 .kakao p{margin:0}
-.kk-title{font-family:var(--display);font-size:16px;line-height:1.6}
+.kk-title{font-family:var(--display);font-size:18px;line-height:1.6}
 .kk-title b{color:var(--rose-dk)}
 .kakao img{width:100%;height:auto;border-radius:12px}
-.kk-form{font-size:14px}
+.kk-form{font-size:16px}
 .kk-go{display:block;box-sizing:border-box;text-align:center;text-decoration:none;color:var(--ink)}
-.kk-mine{font-size:13px;color:var(--muted)}
-.kk-mine code{font-family:var(--body);font-size:13px;word-break:break-all;color:var(--ink);font-weight:600;user-select:all}
+.kk-mine{font-size:15px;color:var(--muted)}
+.kk-mine code{font-family:var(--body);font-size:15px;word-break:break-all;color:var(--ink);font-weight:600;user-select:all}
 /* 연애 스타일: 한 줄에 선택지 2개씩 2줄, 제목·안내는 폭에 맞춰 한 줄 */
+/* 연애 질문 앞 번호: 순서대로 자동 */
+#step2{counter-reset:q}#step2 .chip span{text-wrap:balance}
+#step2 legend{counter-increment:q}
+#step2 legend::before{content:counter(q) ". "}
 /* 지역: 칩 3개를 한 줄에 */
 .chips.nowrap{flex-wrap:nowrap;gap:6px}
 .chips.nowrap .chip span{padding:9px min(20px,4vw);white-space:nowrap}
-.hint.star{font-size:min(12px,3.2vw);white-space:nowrap;margin-top:-6px}
-.gg-sub{width:100%;margin-top:4px;padding:10px 8px 12px;border-radius:16px;background:#FFF1F5;box-sizing:border-box}
-.gg-sub .hint{margin:0 0 8px}
-.chips.regions{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%}
-.chips.regions .chip span{padding:8px 0;font-size:min(13px,3.3vw);letter-spacing:-.02em;white-space:nowrap;text-align:center}
+.hint.star{font-size:min(14px,3.49vw);white-space:nowrap;margin-top:-6px}
+.chips.regions{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%}
+.chips.regions .chip span{padding:8px 0;font-size:min(15px,3.6vw);letter-spacing:-.02em;white-space:nowrap;text-align:center}
 .chips.jobs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;margin-top:8px}
-.chips.jobs .chip span{padding:8px 2px;font-size:min(14px,3.6vw);white-space:nowrap;text-align:center}
+.chips.jobs .chip span{padding:8px 2px;font-size:min(16px,3.92vw);white-space:nowrap;text-align:center}
 /* 카카오톡 'ID 검색 허용' 안내: 진하게 + 분홍 형광펜 (안 켜면 상대가 못 찾음) */
-.idhl{color:var(--ink);font-size:13.5px}
+.idhl{color:var(--ink);font-size:15px}
 .idhl span{padding:0 2px;background:linear-gradient(transparent 55%,#FBD6E0 55%,#FBD6E0 92%,transparent 92%)}
-.consent.all{padding:13px 14px;border-radius:14px;background:#FFF1F5;font-size:15px;font-weight:700;align-items:center}
+.consent.all{padding:13px 14px;border-radius:14px;background:#FFF1F5;font-size:17px;font-weight:700;align-items:center}
 .consent.all input{margin-top:0}
 .consents.sub{gap:8px;padding:0 4px 0 10px}
-.consents.sub .consent{font-size:12.5px;color:var(--muted)}
+.consents.sub .consent{font-size:14px;color:var(--muted)}
 .consents.sub .consent input{width:16px;height:16px}
-.aiinfo{font-size:12px;margin:-4px 0 0 28px}
+.aiinfo{font-size:14px;margin:-4px 0 0 28px}
 .aiinfo p{margin:6px 0 0;line-height:1.6}
-.aiinfo .ai-who{margin-top:2px;font-size:11px;opacity:.75}
-.hint.safe{font-size:12.5px;color:var(--rose-dk);margin-top:-2px}
+.aiinfo .ai-who{margin-top:2px;font-size:13px;opacity:.75}
+.hint.safe{font-size:14px;color:var(--rose-dk);margin-top:-2px}
 textarea.long{overflow:hidden}
-.cnt{align-self:flex-end;margin:-2px 0 0;font-size:11px;color:var(--muted)}
-.kk-warn{margin:0;padding:12px 10px;border-radius:14px;background:#FFE3E9;border:1.5px solid #F58DA6;color:#C2264B;font-size:15px;font-weight:700;line-height:1.5}
-.kk-warn span{font-size:13px;font-weight:600}
+.cnt{align-self:flex-end;margin:-2px 0 0;font-size:13px;color:var(--muted)}
+.kk-warn{margin:0;padding:12px 10px;border-radius:14px;background:#FFE3E9;border:1.5px solid #F58DA6;color:#C2264B;font-size:17px;font-weight:700;line-height:1.5}
+.kk-warn span{font-size:15px;font-weight:600}
 .chips.two{display:grid;grid-template-columns:1fr 1fr;width:100%;margin-top:8px}  /* 질문과 선택지 사이: 직업군과 같은 틈 */
-.chips.two .chip span{padding:9px 6px;font-size:min(14px,3.6vw);white-space:normal;word-break:keep-all;line-height:1.35;text-align:center;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center}
-h2.one{white-space:nowrap;font-size:min(20px,5.2vw)}
-.hint.one{white-space:nowrap;font-size:min(13px,3.3vw)}
-/* 한 줄 소개: 예시가 잘리지 않게 두 줄까지 감싸는 칸 */
-.long{font-family:var(--display);font-size:16px;line-height:1.5;text-align:center;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:6px 4px;width:100%;box-sizing:border-box;resize:none;word-break:keep-all}
+.chips.two .chip span{padding:9px 6px;font-size:min(16px,3.92vw);white-space:normal;word-break:keep-all;line-height:1.35;text-align:center;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center}
+h2.one{white-space:nowrap;font-size:min(22px,5.67vw)}
+.hint.one{white-space:nowrap;font-size:min(15px,3.6vw)}
+/* 자기소개: 예시가 잘리지 않게 두 줄까지 감싸는 칸 */
+.long{font-family:var(--display);font-size:18px;line-height:1.5;text-align:center;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:6px 4px;width:100%;box-sizing:border-box;resize:none;word-break:keep-all}
 .long:focus{border-bottom-color:var(--rose);outline:0}
 .long::placeholder{color:rgba(138,127,134,.55)}
 /* 완료 화면: 상대에게 보일 내 카드 미리보기 */
@@ -216,30 +219,29 @@ h2.one{white-space:nowrap;font-size:min(20px,5.2vw)}
 .profile p{margin:0}
 /* 긴 낱말도 칸 안에서 줄바꿈 (keep-all이라 띄어쓰기 없는 답이 밖으로 나가지 않게) */
 .profile,.pf-more dd{min-width:0;overflow-wrap:anywhere}
-.pf-style{font-size:14px;line-height:1.6;display:flex;flex-direction:column;gap:4px}
+.pf-style{font-size:16px;line-height:1.6;display:flex;flex-direction:column;gap:4px}
 .pf-style b{color:var(--rose-dk);font-weight:600}
 .pf-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
-.pf-head b{font-family:var(--display);font-size:18px}
-.pf-head span,.pf-photo{font-size:13px;color:var(--muted)}
-.pf-intro{font-family:var(--display);font-size:15px}
+.pf-head b{font-family:var(--display);font-size:20px}
+.pf-head span,.pf-photo{font-size:15px;color:var(--muted)}
 .profile .chips{justify-content:flex-start;gap:6px}
-.profile .chips span{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--rose-dk);background:var(--paper)}
+.profile .chips span{font-size:14px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--rose-dk);background:var(--paper)}
 /* ── 분홍 테마 (매칭 페이지와 같은 톤): 연분홍 바탕 + 둥근 흰 카드 + 분홍→빨강 그라데이션 알약. 옛 베이지 테마는 landing-easy.beige-backup.html ── */
 :root{
-  --bg:#FFF8F9; --ink:#1F1A24; --muted:#8E8590; --rose:#EE5F84; --rose-dk:#D94468; --blush:#FCE3E9;
+  --bg:#EAF4FF; --ink:#1F1A24; --muted:#5F6B80; --rose:#EE5F84; --rose-dk:#D94468; --blush:#FCE3E9;
   --gold:#F5A623; --paper:#FFFFFF; --line:rgba(31,26,36,.1);
   --grad:linear-gradient(90deg,#EE5F84,#FF8A73);
   --shadow:0 14px 34px rgba(220,80,110,.12),0 2px 6px rgba(220,80,110,.06);
   --display:"Gowun Dodum","IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif; --body:"Gowun Dodum","IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
 }
-body{background:linear-gradient(180deg,#FFFFFF 0%,#FFF6F7 100%) fixed;background-color:var(--bg)}
+body{background:linear-gradient(180deg,#EAF4FF 0%,#D9EAFC 60%,#CFE2F8 100%) fixed;background-color:var(--bg)}
 .hero .script .txt{background-image:linear-gradient(90deg,#EE5F84,#FF7A8A,#FF8A73,#EE5F84)}
 .hero h1{font-weight:500;letter-spacing:-.02em}
 .hero h1 b{font-weight:700}
 .touch::before,.touch::after{background:#F8D3DD}
 .divider{background:linear-gradient(var(--rose),transparent)}
 .vows li{font-family:var(--body)}
-.vows li b{font-family:var(--body);font-style:normal;font-weight:700;font-size:18px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.vows li b{font-family:var(--body);font-style:normal;font-weight:700;font-size:20px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 form,.done{border:0;border-radius:28px;box-shadow:var(--shadow)}
 .invite .script{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .15em}
 .steps i{width:26px;height:4px;background:#FFD6E2}
@@ -260,17 +262,17 @@ input[type=text],input[type=tel],select,.long{font-weight:500}
 .profile{border:0;background:#FFF6F9;border-radius:20px}
 /* 완료 화면 '채널 메시지' 상자: 이것을 안 하면 매칭 페이지 링크를 못 받으니 화면에서 가장 눈에 띄게 */
 .kakao{background:#fff;border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--grad) border-box;border-radius:22px;padding:22px 18px;gap:12px;text-align:center;box-shadow:0 14px 30px rgba(220,80,110,.16)}
-.kk-must{align-self:center;background:var(--grad);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:3px 12px}
-.kk-title{font-size:18px;font-weight:700;line-height:1.55}
+.kk-must{align-self:center;background:var(--grad);color:#fff;font-size:14px;font-weight:700;border-radius:999px;padding:3px 12px}
+.kk-title{font-size:20px;font-weight:700;line-height:1.55}
 .kk-hl{padding:0 3px;background:linear-gradient(transparent 55%,#FBD6E0 55%,#FBD6E0 92%,transparent 92%)}
 .kk-go{animation:kkpulse 2.4s ease-in-out infinite}
 @keyframes kkpulse{0%,100%{box-shadow:0 10px 22px rgba(238,95,132,.32)}50%{box-shadow:0 10px 22px rgba(238,95,132,.32),0 0 0 8px rgba(238,95,132,.12)}}
 @media (prefers-reduced-motion:reduce){.kk-go{animation:none}}
 #kkCopy{background:#fff;color:var(--rose-dk);border:1.5px solid #F8D3DD;box-shadow:none}
-.kk-after{text-wrap:balance;margin:2px 0 0;font-size:14px;font-weight:600;color:var(--rose-dk)}
+.kk-after{text-wrap:balance;margin:2px 0 0;font-size:16px;font-weight:600;color:var(--rose-dk)}
 /* 카드 위 꽃다발 대신 매칭 페이지와 같은 3D 편지 아이콘 */
 .floral{display:none}
-.card-ico{position:absolute;top:-52px;left:50%;width:96px;height:96px;transform:translateX(-50%);z-index:2;pointer-events:none}
+.card-ico{position:absolute;top:-56px;left:50%;width:132px;height:100px;transform:translateX(-50%);z-index:2;pointer-events:none}
 /* 3D 아이콘: 처음엔 톡 튀어나오고, 그다음 둥실둥실. 하트는 두근, 반짝이는 깜빡, 동전은 빙글 */
 .ico3d{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 12px 12px rgba(220,80,110,.28));animation:pop .7s cubic-bezier(.3,1.6,.5,1) both,float 3.4s .7s ease-in-out infinite}
 .ico3d .beat{transform-box:fill-box;transform-origin:center;animation:beat 1.8s ease-in-out infinite}.ico3d .late{animation-delay:.3s}
@@ -284,7 +286,8 @@ input[type=text],input[type=tel],select,.long{font-weight:500}
 @media (prefers-reduced-motion:reduce){.ico3d,.ico3d *{animation:none!important}}
 </style>
 
-<canvas id="petals" aria-hidden="true"></canvas>
+<canvas id="snow" aria-hidden="true"></canvas>
+<svg class="hill" viewBox="0 0 420 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34Q70 8 150 28T300 24T420 30V60H0Z" fill="#F4F9FF"/><path d="M0 46Q90 24 190 42T420 40V60H0Z" fill="#FFFFFF"/></svg>
 <div class="page">
   <section class="hero">
     <div class="script" aria-hidden="true"><span class="pen"><span class="txt">with love</span></span><svg class="gh" viewBox="0 0 72 60"><defs><linearGradient id="gflow" x1="0" x2="1" spreadMethod="repeat"><stop offset="0" stop-color="#C9A45C"/><stop offset=".3" stop-color="#E8CF94"/><stop offset=".55" stop-color="#D99A7E"/><stop offset=".8" stop-color="#B8894A"/><stop offset="1" stop-color="#C9A45C"/><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="1 0" dur="3s" repeatCount="indefinite"/></linearGradient></defs><path pathLength="100" d="M0 44C6 46 14 49 24 49C31 45 39 40 42 33C44 28 42 23 37 22C33 21 29 25 27.5 31C27 29 26 26 24 24C20 21 14 24 12 31C10 38 16 44 25 49C30 53 38 54 46 53C54 52 60 49 64 46"/></svg></div>
@@ -298,17 +301,17 @@ input[type=text],input[type=tel],select,.long{font-weight:500}
       <p class="how-s">이렇게 진행돼요</p>
       <p class="how-t">외모보다<br><b>가치관이 먼저</b>인 소개팅</p>
       <div class="how-cards" id="howCards" tabindex="0" aria-label="진행 순서, 옆으로 넘겨 보세요">
-        <div class="how-card" role="group" aria-label="1 / 6"><span class="how-n">STEP 1<i>/6</i></span><img class="how-img" src="how/1.jpg?v=282ce026" alt="신청서 화면" width="480" height="780" loading="lazy" decoding="async"><strong>2분이면 신청 끝</strong><span class="how-d">닉네임과 연애 스타일만 답하면 돼요<br>복잡한 프로필은 필요 없어요</span></div>
-        <div class="how-card" role="group" aria-label="2 / 6"><span class="how-n">STEP 2<i>/6</i></span><img class="how-img" src="how/2.jpg?v=282ce026" alt="추천 화면" width="480" height="780" loading="lazy" decoding="async"><strong>하루 1명 소개</strong><span class="how-d">사진 없이 프로필·가치관만 보고<br>마음이 가면 '더 알아보고 싶어요'</span></div>
-        <div class="how-card" role="group" aria-label="3 / 6"><span class="how-n">STEP 3<i>/6</i></span><img class="how-img" src="how/3.jpg?v=282ce026" alt="질문 고르는 화면" width="480" height="780" loading="lazy" decoding="async"><strong>묻고 싶은 질문 5개 고르기</strong><span class="how-d">질문 20개 중에 묻고 싶은 걸 골라<br>상대에게 보내요</span></div>
-        <div class="how-card" role="group" aria-label="4 / 6"><span class="how-n">STEP 4<i>/6</i></span><img class="how-img" src="how/4.jpg?v=282ce026" alt="질문 받은 화면" width="480" height="780" loading="lazy" decoding="async"><strong>질문 주고받기</strong><span class="how-d">상대가 답장하면서<br>나에게도 질문을 보내요</span></div>
-        <div class="how-card" role="group" aria-label="5 / 6"><span class="how-n">STEP 5<i>/6</i></span><img class="how-img" src="how/5.jpg?v=282ce026" alt="전체 프로필 화면" width="480" height="780" loading="lazy" decoding="async"><strong>원하면 사진도 확인</strong><span class="how-d">질문을 다 주고받은 뒤에<br>원하시면 사진을 확인할 수 있어요</span><span class="how-d" style="font-size:clamp(9px,2.6vw,10.5px);margin-top:4px;line-height:1.5">※ 사진 등록을 원하지 않는 분은<br>사진이 없는 분들과만 매칭할 수 있어요</span></div>
-        <div class="how-card" role="group" aria-label="6 / 6"><span class="how-n">STEP 6<i>/6</i></span><img class="how-img" src="how/6.jpg?v=282ce026" alt="카카오톡 아이디 화면" width="480" height="780" loading="lazy" decoding="async"><strong>둘 다 원하면 매칭</strong><span class="how-d">서로 매칭을 희망하면<br>카카오톡 아이디를 전달해 드려요</span></div>
+        <div class="how-card" role="group" aria-label="1 / 6"><span class="how-n">STEP 1<i>/6</i></span><img class="how-img" src="how/1.jpg?v=205920ea" alt="신청서 화면" width="480" height="780" loading="lazy" decoding="async"><strong>2분이면 신청 끝</strong><span class="how-d">기본 정보와 연애 질문에 답하면 돼요<br>복잡한 프로필은 필요 없어요</span></div>
+        <div class="how-card" role="group" aria-label="2 / 6"><span class="how-n">STEP 2<i>/6</i></span><img class="how-img" src="how/2.jpg?v=205920ea" alt="추천 화면" width="480" height="780" loading="lazy" decoding="async"><strong>3일에 1명 소개</strong><span class="how-d">사진 없이 프로필·가치관만 보고<br>마음이 가면 '더 알아보고 싶어요'</span></div>
+        <div class="how-card" role="group" aria-label="3 / 6"><span class="how-n">STEP 3<i>/6</i></span><img class="how-img" src="how/3.jpg?v=205920ea" alt="질문 고르는 화면" width="480" height="780" loading="lazy" decoding="async"><strong>묻고 싶은 질문 5개 고르기</strong><span class="how-d">질문 20개 중에 묻고 싶은 걸 골라<br>상대에게 보내요</span></div>
+        <div class="how-card" role="group" aria-label="4 / 6"><span class="how-n">STEP 4<i>/6</i></span><img class="how-img" src="how/4.jpg?v=205920ea" alt="질문 받은 화면" width="480" height="780" loading="lazy" decoding="async"><strong>질문 주고받기</strong><span class="how-d">상대가 답장하면서<br>나에게도 질문을 보내요</span></div>
+        <div class="how-card" role="group" aria-label="5 / 6"><span class="how-n">STEP 5<i>/6</i></span><img class="how-img" src="how/5.jpg?v=205920ea" alt="전체 프로필 화면" width="480" height="780" loading="lazy" decoding="async"><strong>원하면 사진도 확인</strong><span class="how-d">질문을 다 주고받은 뒤에<br>원하시면 사진을 확인할 수 있어요</span><span class="how-d" style="font-size:clamp(9px,2.83vw,12.5px);margin-top:4px;line-height:1.5">※ 사진 등록을 원하지 않는 분은<br>사진이 없는 분들과만 매칭할 수 있어요</span></div>
+        <div class="how-card" role="group" aria-label="6 / 6"><span class="how-n">STEP 6<i>/6</i></span><img class="how-img" src="how/6.jpg?v=205920ea" alt="카카오톡 아이디 화면" width="480" height="780" loading="lazy" decoding="async"><strong>둘 다 원하면 매칭</strong><span class="how-d">서로 매칭을 희망하면<br>카카오톡 아이디를 전달해 드려요</span></div>
       </div>
       <div class="how-dots" id="howDots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <p class="how-swipe">옆으로 넘겨 보세요 →</p>
       <script>(()=>{const c=document.getElementById('howCards'),d=[...document.getElementById('howDots').children],on=()=>{const i=Math.round(c.scrollLeft/(c.children[1].offsetLeft-c.children[0].offsetLeft));d.forEach((x,j)=>x.classList.toggle('on',j===i))};c.addEventListener('scroll',on,{passive:true});d.forEach((x,j)=>x.onclick=()=>c.scrollTo({left:c.children[j].offsetLeft-c.children[0].offsetLeft,behavior:'smooth'}));on()})()</script>
-      <p class="how-who">신청 대상<br>남성 <b>88년생 ~ 00년생</b> · 여성 <b>90년생 ~ 02년생</b></p>
+      <p class="how-who">신청 대상<br><b>서울·경기·인천</b>에 살거나 일하는 분<br>남성 <b>88년생 ~ 00년생</b> · 여성 <b>90년생 ~ 02년생</b></p>
     </div>
   </section>
 
@@ -345,8 +348,8 @@ input[type=text],input[type=tel],select,.long{font-weight:500}
         <div class="script">Invitation</div>
         <p>새로운 인연의 자리에 <span class="nw">당신을 초대합니다</span></p>
       </div>
-      <div class="steps" aria-hidden="true"><i class="on" id="h1"></i><i id="h2"></i><i id="h3"></i></div>
-      <p class="hint" id="stepLabel" aria-live="polite" style="text-align:center;margin:-14px 0 0">3단계 중 1단계</p>
+      <div class="steps" aria-hidden="true"><i class="on" id="h1"></i><i id="h2"></i><i id="h3"></i><i id="h4"></i></div>
+      <p class="hint" id="stepLabel" aria-live="polite" style="text-align:center;margin:-14px 0 0">4단계 중 1단계</p>
 
       <div class="panel" id="step1">
         <div class="stack">
@@ -400,6 +403,14 @@ input[type=text],input[type=tel],select,.long{font-weight:500}
             </div>
           </fieldset>
           <fieldset class="field">
+            <legend>흡연</legend>
+            <div class="chips jobs">
+              <label class="chip"><input type="radio" name="smoke" value="비흡연"><span>비흡연</span></label>
+              <label class="chip"><input type="radio" name="smoke" value="전자담배"><span>전자담배</span></label>
+              <label class="chip"><input type="radio" name="smoke" value="흡연"><span>흡연</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="field">
             <legend>종교</legend>
             <div class="chips jobs">
               <label class="chip"><input type="radio" name="religion" value="무교"><span>무교</span></label>
@@ -415,70 +426,32 @@ input[type=text],input[type=tel],select,.long{font-weight:500}
             <select id="mbti"><option value="">선택해 주세요</option></select>
           </div>
           <fieldset class="field">
-            <legend>거주 또는 근무 지역</legend>
-            <p class="hint"><span class="nw">만나기 편한 지역을 모두 골라 주세요</span></p>
-            <p class="hint star">* 지역을 넓게 고를수록 더 잘 맞는 인연을 찾을 수 있어요</p>
+            <legend>거주 지역</legend>
+            <p class="hint">지금 살고 있는 곳을 골라 주세요</p>
             <div class="chips regions">
-              <label class="chip"><input type="checkbox" name="region" value="서울"><span>서울</span></label>
-              <label class="chip"><input type="checkbox" name="region" value="인천"><span>인천</span></label>
-              <label class="chip"><input type="checkbox" class="grp" data-grp="경기"><span>경기</span></label>
-              <label class="chip"><input type="checkbox" name="region" value="부산"><span>부산</span></label>
-              <label class="chip"><input type="checkbox" name="region" value="대구"><span>대구</span></label>
-              <label class="chip"><input type="checkbox" name="region" value="광주"><span>광주</span></label>
-              <label class="chip"><input type="checkbox" name="region" value="대전"><span>대전</span></label>
-              <label class="chip"><input type="checkbox" name="region" value="울산"><span>울산</span></label>
-              <label class="chip"><input type="checkbox" name="region" value="세종"><span>세종</span></label>
-              <label class="chip"><input type="checkbox" class="grp" data-grp="충청"><span>충청</span></label>
-              <label class="chip"><input type="checkbox" class="grp" data-grp="전라"><span>전라</span></label>
-              <label class="chip"><input type="checkbox" class="grp" data-grp="경상"><span>경상</span></label>
-              <label class="chip"><input type="checkbox" class="grp" data-grp="강원"><span>강원</span></label>
-              <label class="chip"><input type="checkbox" name="region" value="제주"><span>제주</span></label>
+              <label class="chip"><input type="radio" name="home" value="서울"><span>서울</span></label>
+              <label class="chip"><input type="radio" name="home" value="인천"><span>인천</span></label>
+              <label class="chip"><input type="radio" name="home" value="경기 북부"><span>경기 북부</span></label>
+              <label class="chip"><input type="radio" name="home" value="경기 남부"><span>경기 남부</span></label>
+              <label class="chip"><input type="radio" name="home" value="경기 동부"><span>경기 동부</span></label>
+              <label class="chip"><input type="radio" name="home" value="경기 서부"><span>경기 서부</span></label>
+              <label class="chip"><input type="radio" name="home" value="그 외 지역"><span>그 외 지역</span></label>
             </div>
-            <!-- 경기·충청·전라·경상·강원은 누르면 안쪽 권역/도시를 고름 -->
-            <div class="gg-sub" data-sub="경기" hidden>
-              <p class="hint">경기 어느 지역이 편해요? (여러 개 가능)</p>
-              <div class="chips regions">
-                <label class="chip"><input type="checkbox" name="region" value="경기 북부"><span>북부</span></label>
-                <label class="chip"><input type="checkbox" name="region" value="경기 남부"><span>남부</span></label>
-                <label class="chip"><input type="checkbox" name="region" value="경기 동부"><span>동부</span></label>
-                <label class="chip"><input type="checkbox" name="region" value="경기 서부"><span>서부</span></label>
-              </div>
+            <input type="text" id="homeEtc" placeholder="예: 충남 천안" maxlength="20" aria-label="사는 지역 직접 입력" hidden>
+          </fieldset>
+          <fieldset class="field">
+            <legend>근무 지역</legend>
+            <p class="hint">지금 일하고 있는 곳을 골라 주세요<br><span class="nw">둘 중 한 곳은 <b>서울·경기·인천</b>이어야 해요</span></p>
+            <div class="chips regions">
+              <label class="chip"><input type="radio" name="work" value="서울"><span>서울</span></label>
+              <label class="chip"><input type="radio" name="work" value="인천"><span>인천</span></label>
+              <label class="chip"><input type="radio" name="work" value="경기 북부"><span>경기 북부</span></label>
+              <label class="chip"><input type="radio" name="work" value="경기 남부"><span>경기 남부</span></label>
+              <label class="chip"><input type="radio" name="work" value="경기 동부"><span>경기 동부</span></label>
+              <label class="chip"><input type="radio" name="work" value="경기 서부"><span>경기 서부</span></label>
+              <label class="chip"><input type="radio" name="work" value="그 외 지역"><span>그 외 지역</span></label>
             </div>
-            <div class="gg-sub" data-sub="충청" hidden>
-              <p class="hint">충청 어느 지역이 편해요? (여러 개 가능)</p>
-              <div class="chips regions">
-                <label class="chip"><input type="checkbox" name="region" value="천안·아산"><span>천안·아산</span></label>
-                <label class="chip"><input type="checkbox" name="region" value="청주"><span>청주</span></label>
-                <label class="chip"><input type="checkbox" name="region" value="충주"><span>충주</span></label>
-                <label class="chip"><input type="checkbox" name="region" value="서산·당진"><span>서산·당진</span></label>
-              </div>
-            </div>
-            <div class="gg-sub" data-sub="전라" hidden>
-              <p class="hint">전라 어느 지역이 편해요? (여러 개 가능)</p>
-              <div class="chips regions">
-                <label class="chip"><input type="checkbox" name="region" value="전주"><span>전주</span></label>
-                <label class="chip"><input type="checkbox" name="region" value="군산·익산"><span>군산·익산</span></label>
-                <label class="chip"><input type="checkbox" name="region" value="순천·여수·광양"><span>순천·여수·광양</span></label>
-                <label class="chip"><input type="checkbox" name="region" value="목포"><span>목포</span></label>
-              </div>
-            </div>
-            <div class="gg-sub" data-sub="경상" hidden>
-              <p class="hint">경상 어느 지역이 편해요? (여러 개 가능)</p>
-              <div class="chips regions">
-                <label class="chip"><input type="checkbox" name="region" value="창원·김해"><span>창원·김해</span></label>
-                <label class="chip"><input type="checkbox" name="region" value="포항·경주"><span>포항·경주</span></label>
-                <label class="chip"><input type="checkbox" name="region" value="구미"><span>구미</span></label>
-                <label class="chip"><input type="checkbox" name="region" value="진주"><span>진주</span></label>
-              </div>
-            </div>
-            <div class="gg-sub" data-sub="강원" hidden>
-              <p class="hint">강원 어느 지역이 편해요? (여러 개 가능)</p>
-              <div class="chips regions">
-                <label class="chip"><input type="checkbox" name="region" value="춘천"><span>춘천</span></label>
-                <label class="chip"><input type="checkbox" name="region" value="원주"><span>원주</span></label>
-                <label class="chip"><input type="checkbox" name="region" value="강릉"><span>강릉</span></label>
-              </div>
-            </div>
+            <input type="text" id="workEtc" placeholder="예: 충남 천안" maxlength="20" aria-label="일하는 지역 직접 입력" hidden>
           </fieldset>
           <fieldset class="field">
             <legend>만나고 싶은 상대 나이</legend>
@@ -496,8 +469,18 @@ input[type=text],input[type=tel],select,.long{font-weight:500}
 
       <div class="panel" id="step2" hidden>
         <div class="stack">
+          <p class="hint" style="text-align:center;margin-bottom:-14px"><b class="kk-must">총 10문항</b></p>
           <h2><span class="nw">어떤 연애를 하고 싶은지</span><br>알려 주세요</h2>
-          <p class="hint" style="text-align:center">정답은 없어요<br><span class="nw">솔직하게 나에 대해 얘기해 주세요</span></p>
+          <p class="hint" style="text-align:center"><span class="nw">솔직하게 나의 생각을 선택해 주세요</span></p>
+          <fieldset class="field">
+            <legend>보통 어떤 데이트를 선호하세요?</legend>
+            <div class="chips two">
+              <label class="chip"><input type="radio" name="v2" value="집에서 충전"><span>집에서 편하게</span></label>
+              <label class="chip"><input type="radio" name="v2" value="가까운 데 산책"><span>가까운 곳 산책</span></label>
+              <label class="chip"><input type="radio" name="v2" value="약속 잡고 외출"><span>맛집·카페 가기</span></label>
+              <label class="chip"><input type="radio" name="v2" value="여행·액티비티"><span>여행·액티비티</span></label>
+            </div>
+          </fieldset>
           <fieldset class="field">
             <legend>연락은 어느 정도가 편해요?</legend>
             <div class="chips two">
@@ -508,12 +491,57 @@ input[type=text],input[type=tel],select,.long{font-weight:500}
             </div>
           </fieldset>
           <fieldset class="field">
-            <legend>쉬는 날엔 주로</legend>
+            <legend>얼마나 자주 만나고 싶어요?</legend>
             <div class="chips two">
-              <label class="chip"><input type="radio" name="v2" value="집에서 충전"><span>집에서 휴식</span></label>
-              <label class="chip"><input type="radio" name="v2" value="가까운 데 산책"><span>가까운 곳 산책</span></label>
-              <label class="chip"><input type="radio" name="v2" value="약속 잡고 외출"><span>약속 잡고 외출</span></label>
-              <label class="chip"><input type="radio" name="v2" value="여행·액티비티"><span>여행·액티비티</span></label>
+              <label class="chip"><input type="radio" name="n26" value="되도록 자주"><span>되도록 자주</span></label>
+              <label class="chip"><input type="radio" name="n26" value="일주일에 2~3번"><span>일주일에 2~3번</span></label>
+              <label class="chip"><input type="radio" name="n26" value="일주일에 한 번"><span>일주일에 한 번</span></label>
+              <label class="chip"><input type="radio" name="n26" value="서로 일정에 맞춰"><span>서로 일정에 맞춰</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="field">
+            <legend>데이트 비용은?</legend>
+            <div class="chips two">
+              <label class="chip"><input type="radio" name="n27" value="번갈아 내요"><span>번갈아 내요</span></label>
+              <label class="chip"><input type="radio" name="n27" value="반반 나눠요"><span>반반 나눠요</span></label>
+              <label class="chip"><input type="radio" name="n27" value="데이트 통장"><span>데이트 통장</span></label>
+              <label class="chip"><input type="radio" name="n27" value="여유 있는 쪽이 더"><span>여유 있는 쪽이 더</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="field">
+            <legend>데이트할 때 돈은 어떻게 써요?</legend>
+            <div class="chips two">
+              <label class="chip"><input type="radio" name="n31" value="알뜰하게 즐겨요"><span>알뜰하게 즐겨요</span></label>
+              <label class="chip"><input type="radio" name="n31" value="정해 둔 만큼만 써요"><span>정해 둔 만큼만 써요</span></label>
+              <label class="chip"><input type="radio" name="n31" value="특별한 날엔 넉넉히"><span>특별한 날엔 넉넉히</span></label>
+              <label class="chip"><input type="radio" name="n31" value="데이트엔 안 아껴요"><span>데이트엔 안 아껴요</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="field">
+            <legend>연인의 술자리는?</legend>
+            <div class="chips two">
+              <label class="chip"><input type="radio" name="n15" value="편하게 다녀와도 돼요"><span>편하게 다녀와도 돼요</span></label>
+              <label class="chip"><input type="radio" name="n15" value="늦어도 연락만 되면 돼요"><span>늦어도 연락만 되면 돼요</span></label>
+              <label class="chip"><input type="radio" name="n15" value="늦지 않게만 귀가하면 돼요"><span>늦지 않게만 귀가하면 돼요</span></label>
+              <label class="chip"><input type="radio" name="n15" value="적을수록 좋아요"><span>적을수록 좋아요</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="field">
+            <legend>다툼이 생기면</legend>
+            <div class="chips two">
+              <label class="chip"><input type="radio" name="v5" value="바로 대화"><span>바로 대화</span></label>
+              <label class="chip"><input type="radio" name="v5" value="잠깐 쉬고 대화"><span>잠깐 쉬고 대화</span></label>
+              <label class="chip"><input type="radio" name="v5" value="시간을 충분히"><span>시간을 충분히</span></label>
+              <label class="chip"><input type="radio" name="v5" value="글로 정리해서"><span>정리해서 카톡으로</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="field">
+            <legend>종교나 신념이 다르면?</legend>
+            <div class="chips two">
+              <label class="chip"><input type="radio" name="n14" value="달라도 괜찮아요"><span>달라도 괜찮아요</span></label>
+              <label class="chip"><input type="radio" name="n14" value="강요만 없으면 돼요"><span>강요만 없으면 돼요</span></label>
+              <label class="chip"><input type="radio" name="n14" value="비슷하면 좋겠어요"><span>비슷하면 좋겠어요</span></label>
+              <label class="chip"><input type="radio" name="n14" value="꼭 같았으면 해요"><span>꼭 같았으면 해요</span></label>
             </div>
           </fieldset>
           <fieldset class="field">
@@ -526,19 +554,24 @@ input[type=text],input[type=tel],select,.long{font-weight:500}
             </div>
           </fieldset>
           <fieldset class="field">
-            <legend>다툼이 생기면</legend>
+            <legend>아이 계획은?</legend>
             <div class="chips two">
-              <label class="chip"><input type="radio" name="v5" value="바로 대화"><span>바로 대화</span></label>
-              <label class="chip"><input type="radio" name="v5" value="잠깐 쉬고 대화"><span>잠깐 쉬고 대화</span></label>
-              <label class="chip"><input type="radio" name="v5" value="시간을 충분히"><span>시간을 충분히</span></label>
-              <label class="chip"><input type="radio" name="v5" value="글로 정리해서"><span>정리해서 카톡으로</span></label>
+              <label class="chip"><input type="radio" name="n23" value="꼭 낳고 싶어요"><span>꼭 낳고 싶어요</span></label>
+              <label class="chip"><input type="radio" name="n23" value="상의해서 정해요"><span>상의해서 정해요</span></label>
+              <label class="chip"><input type="radio" name="n23" value="없어도 괜찮아요"><span>없어도 괜찮아요</span></label>
+              <label class="chip"><input type="radio" name="n23" value="아직 모르겠어요"><span>아직 모르겠어요</span></label>
             </div>
           </fieldset>
-          <div class="field">
-            <label for="intro">한 줄 소개</label>
-            <p class="hint">상대가 제일 먼저 읽는 문장이에요<br>정성스럽게 길게 쓸수록 매칭률이 올라가요</p>
-            <textarea id="intro" class="long" rows="1" placeholder="예: 주말엔 한강 러닝하는 걸 좋아해요" maxlength="50"></textarea>
-          </div>
+          <p class="err" id="errV" role="alert"></p>
+          <button type="button" class="btn" id="next2">다음</button>
+          <button type="button" class="btn ghost" id="back1">이전으로</button>
+        </div>
+      </div>
+
+      <div class="panel" id="step3" hidden>
+        <div class="stack">
+          <h2>나에 대해<br><span class="nw">알려 주세요</span></h2>
+          <p class="hint" style="text-align:center">상대에게 보여 줄 소개 글이에요<br><span class="nw">연락처·SNS 아이디는 쓸 수 없어요</span></p>
           <div class="field">
             <label for="pf1">🌈 성격 / <span class="nw">나를 표현하는 한마디</span></label>
             <textarea id="pf1" class="long" rows="1" placeholder="예: 처음엔 낯을 가려도 친해지면 장난이 많아요" maxlength="50"></textarea>
@@ -555,13 +588,13 @@ input[type=text],input[type=tel],select,.long{font-weight:500}
             <label for="pf4">🌟 나의 매력 포인트</label>
             <textarea id="pf4" class="long" rows="1" placeholder="예: 잘 웃고, 상대 얘기에 리액션을 잘해요" maxlength="50"></textarea>
           </div>
-          <p class="err" id="errV" role="alert"></p>
-          <button type="button" class="btn" id="next2">다음</button>
-          <button type="button" class="btn ghost" id="back1">이전으로</button>
+          <p class="err" id="errP" role="alert"></p>
+          <button type="button" class="btn" id="next3">다음</button>
+          <button type="button" class="btn ghost" id="back2">이전으로</button>
         </div>
       </div>
 
-      <div class="panel" id="step3" hidden>
+      <div class="panel" id="step4" hidden>
         <div class="stack">
           <h2>사진 등록 여부와<br><span class="nw">연락 방법을 알려 주세요</span></h2>
           <fieldset class="field">
@@ -592,11 +625,11 @@ input[type=text],input[type=tel],select,.long{font-weight:500}
           </fieldset>
           <fieldset class="field">
             <legend>카카오톡 아이디</legend>
-            <p class="hint">서로 매칭이 되시면<br><span style="white-space:nowrap;font-size:min(13px,3.4vw)">상대에게 카카오톡 아이디를 전달해 드려요</span><br><b class="idhl"><span>카카오톡 설정 › 프로필 관리 › 카카오톡 ID에서</span><br><span>'ID 검색 허용'을 꼭 켜 주세요</span></b></p>
+            <p class="hint">서로 매칭이 되시면<br><span style="white-space:nowrap;font-size:min(15px,3.71vw)">상대에게 카카오톡 아이디를 전달해 드려요</span><br><b class="idhl"><span>카카오톡 설정 › 프로필 관리 › 카카오톡 ID에서</span><br><span>'ID 검색 허용'을 꼭 켜 주세요</span></b></p>
             <input type="text" id="kakaoId" aria-label="카카오톡 아이디" placeholder="카카오톡 아이디" maxlength="21" autocapitalize="off" autocomplete="off" spellcheck="false">
           </fieldset>
           <div class="note">
-            <span><b>상대에게 보이는 것</b><br>닉네임, 나이(출생 연도), 거주·근무 지역,<br>연애 스타일 답변, 한 줄 소개,<br>자기소개(성격·취미·연애 가치관·매력)<br><span class="nw">(사진은 질문을 다 주고받은 상대에게만)</span></span>
+            <span><b>상대에게 보이는 것</b><br>닉네임, 나이(출생 연도), 직업군, 키,<br>음주·흡연 여부, 종교, MBTI, 거주·근무 지역,<br>연애 질문 답변,<br>자기소개(성격·취미·연애 가치관·매력)<br><span class="nw">(사진은 질문을 다 주고받은 상대에게만)</span></span>
             <span><b>상대에게 보이지 않는 것</b><br><span class="nw">휴대폰 번호,</span> <span class="nw">카카오톡 아이디(연결 전까지),</span> <span class="nw">들어온 경로</span></span>
           </div>
           <details>
@@ -621,9 +654,9 @@ input[type=text],input[type=tel],select,.long{font-weight:500}
           <details>
             <summary>수집 항목과 보관 기간 보기</summary>
             <dl>
-              <dt>수집 항목</dt><dd>닉네임, 직업군, 성별, 출생 연도, 거주·근무 지역, 희망 상대 나이, 연애 스타일 답변, 한 줄 소개, 자기소개(성격·취미·연애 가치관·매력), 사진 관련 선택(사진을 등록하신 경우만), 휴대폰 번호(카카오톡 알림 발송), 카카오톡 아이디(연결 완료 시 상대에게 전달)</dd>
+              <dt>수집 항목</dt><dd>닉네임, 직업군, 성별, 출생 연도, 키, 음주·흡연 여부, 종교, MBTI, 거주·근무 지역, 희망 상대 나이, 연애 질문 답변, 자기소개(성격·취미·연애 가치관·매력), 사진 관련 선택(사진을 등록하신 경우만), 휴대폰 번호(카카오톡 알림 발송), 카카오톡 아이디(연결 완료 시 상대에게 전달)</dd>
               <dt>이용 목적</dt><dd>소개팅 상대 매칭, 매칭 제안과 입금·연결 안내 연락</dd>
-              <dt>제공 대상</dt><dd>매칭 제안을 받는 상대 회원 (닉네임·나이·지역·연애 스타일·한 줄 소개. 사진은 동의하신 경우 질문을 다 주고받은 상대에게만, 매칭 여부와 상관없이 제공). 카카오톡 아이디는 두 분이 연결에 동의하고 입금이 확인된 뒤에만 제공 (휴대폰 번호는 제공하지 않음)</dd>
+              <dt>제공 대상</dt><dd>매칭 제안을 받는 상대 회원 (닉네임·나이·직업군·키·음주·흡연 여부·종교·MBTI·지역·연애 질문 답변·자기소개. 사진은 동의하신 경우 질문을 다 주고받은 상대에게만, 매칭 여부와 상관없이 제공). 카카오톡 아이디는 두 분이 연결에 동의하고 입금이 확인된 뒤에만 제공 (휴대폰 번호는 제공하지 않음)</dd>
               
               <dt>보관 기간</dt><dd>탈퇴하실 때까지 보관해요. 내 매칭 페이지에서 [탈퇴하기]를 누르시면 바로 소개가 멈추고, 신청 정보와 사진은 매니저가 확인 후 지체 없이 파기해요</dd>
               <dt>동의 거부</dt><dd>동의하지 않으실 수 있으나, 이 경우 매칭을 제안해 드릴 수 없어요</dd>
@@ -632,7 +665,7 @@ input[type=text],input[type=tel],select,.long{font-weight:500}
           <p class="err" id="err2" role="alert"></p>
           <input type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
           <button type="submit" class="btn" id="send">신청하기</button>
-          <button type="button" class="btn ghost" id="back2">이전으로</button>
+          <button type="button" class="btn ghost" id="back3">이전으로</button>
         </div>
       </div>
     </form>
@@ -655,7 +688,6 @@ input[type=text],input[type=tel],select,.long{font-weight:500}
       <p class="lead" style="margin-top:16px" hidden>상대에게는 이렇게 보여요</p>
       <div class="profile" id="profile" hidden>
         <p class="pf-head"><b id="pfName"></b><span id="pfMeta"></span></p>
-        <p class="pf-intro" id="pfIntro"></p>
         <div class="pf-style" id="pfValues"></div>
         <dl class="pf-more" id="pfMore"></dl>
         <p class="pf-photo" id="pfPhoto"></p>
@@ -712,27 +744,31 @@ function ico(name){
     <linearGradient id="s${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB0C2"/><stop offset="1" stop-color="#EE5F84"/></linearGradient>
     </defs>${art}</svg>`;
 }
-document.getElementById('cardIco').innerHTML=ico('mail');
+document.getElementById('cardIco').innerHTML=`<img class="ico3d" alt="" style="object-fit:contain" src="data:image/webp;base64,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">`; // 리턴투미 로고(하트를 도는 화살표)
 const $=id=>document.getElementById(id);
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// 꽃잎: 드물게, 천천히 떨어지고 신청 완료 때 한 번 흩날림
-const cv=$('petals'),cx=cv.getContext('2d');let W,H,petals=[];
+// 눈: 1:1 프로필 겨울 카드처럼 결정 모양 눈꽃과 동그란 눈이 천천히 내림 (landing-easy.html·me.html 같은 내용)
+const cv=$('snow'),cx=cv.getContext('2d');let W,H,flakes=[];
+const CRYSTAL=new Path2D();for(let i=0;i<6;i++){const a=i*Math.PI/3,P=(r,t)=>[Math.cos(a+t)*r,Math.sin(a+t)*r];
+  CRYSTAL.moveTo(0,0);CRYSTAL.lineTo(...P(1,0));for(const t of [.32,-.32]){CRYSTAL.moveTo(...P(.55,0));CRYSTAL.lineTo(...P(.85,t));}
+  CRYSTAL.moveTo(...P(.28,0));CRYSTAL.lineTo(...P(.28,Math.PI/3));}
 function size(){const r=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0);}
-function petal(x,y,burst){const a=Math.random()*Math.PI*2,s=burst?2+Math.random()*3:0;
-  return{x,y,r:4+Math.random()*5,rot:Math.random()*6,vr:(Math.random()-.5)*.03,vx:Math.cos(a)*s,vy:burst?Math.sin(a)*s-2:.25+Math.random()*.45,
-    sway:Math.random()*6,hue:['#F7A3B6','#FFD0DC','#FFFFFF','#FFD9E4'][Math.random()*4|0],life:burst?1:Infinity};}
+function flake(x,y,burst){const a=Math.random()*Math.PI*2,s=burst?2+Math.random()*3:0,star=Math.random()<.45;
+  return{x,y,star,r:star?6+Math.random()*6:1.5+Math.random()*2.5,rot:Math.random()*6,vr:(Math.random()-.5)*.015,vx:Math.cos(a)*s,vy:burst?Math.sin(a)*s-2:.3+Math.random()*.5,
+    sway:Math.random()*6,hue:star&&Math.random()<.6?'#9CC2EA':'#FFFFFF',life:burst?1:Infinity};}
 function frame(){cx.clearRect(0,0,W,H);
-  petals.forEach(p=>{p.sway+=.015;p.x+=p.vx+Math.sin(p.sway)*.35;p.y+=p.vy;p.rot+=p.vr;
+  flakes.forEach(p=>{p.sway+=.012;p.x+=p.vx+Math.sin(p.sway)*.3;p.y+=p.vy;p.rot+=p.vr;
     if(p.life!==Infinity){p.vx*=.97;p.vy=p.vy*.97+.05;p.life-=.006;}
     else if(p.y>H+20){p.y=-20;p.x=Math.random()*W;}
-    cx.save();cx.globalAlpha=Math.max(0,Math.min(1,p.life))*.6;cx.translate(p.x,p.y);cx.rotate(p.rot);cx.fillStyle=p.hue;
-    if(p.hue==='#FFFFFF'){cx.shadowColor='rgba(120,80,100,.2)';cx.shadowBlur=3;}
-    cx.beginPath();cx.ellipse(0,0,p.r,p.r*.6,0,0,Math.PI*2);cx.fill();cx.restore();});
-  petals=petals.filter(p=>p.life>0);
+    cx.save();cx.globalAlpha=Math.max(0,Math.min(1,p.life))*.9;cx.translate(p.x,p.y);
+    if(p.star){cx.rotate(p.rot);cx.scale(p.r,p.r);cx.lineWidth=1.3/p.r;cx.lineCap='round';cx.strokeStyle=p.hue;cx.stroke(CRYSTAL);}
+    else{cx.fillStyle=p.hue;cx.beginPath();cx.arc(0,0,p.r,0,Math.PI*2);cx.fill();}
+    cx.restore();});
+  flakes=flakes.filter(p=>p.life>0);
   if(!calm)requestAnimationFrame(frame);}
-size();addEventListener('resize',size);
-for(let i=0;i<(W<600?10:18);i++)petals.push(petal(Math.random()*W,Math.random()*H,false));
+size();addEventListener('resize',()=>{size();if(calm)frame();});
+for(let i=0;i<(W<600?26:46);i++)flakes.push(flake(Math.random()*W,Math.random()*H,false));
 frame();
 
 // 신청서
@@ -745,17 +781,15 @@ const fillYears=(s,r)=>{const v=s.value;s.length=1;for(let y=r[1];y>=r[0];y--)s.
 function fillYear(){const g=val('gender'),other=g==='남성'?'여성':g==='여성'?'남성':'';
   fillYears($('year'),AGE[g]||[1988,2002]);[$('wantFrom'),$('wantTo')].forEach(s=>fillYears(s,AGE[other]||[1988,2002]));}
 document.querySelectorAll('input[name=gender]').forEach(i=>i.addEventListener('change',fillYear));fillYear();
-// 중복 선택 칸(지역)은 고른 값 전부
-const vals=n=>[...document.querySelectorAll(`input[name=${n}]:checked`)].map(i=>i.value);
-function show(step){[1,2,3].forEach(i=>{$('step'+i).hidden=step!==i;$('h'+i).classList.toggle('on',i<=step);});
+function show(step){[1,2,3,4].forEach(i=>{$('step'+i).hidden=step!==i;$('h'+i).classList.toggle('on',i<=step);});
   document.querySelectorAll(`#step${step} textarea.long`).forEach(fit);  // 숨겨져 있던 칸은 보일 때 높이를 다시 잼
-  $('stepLabel').textContent=`3단계 중 ${step}단계`;$('apply').scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});}
+  $('stepLabel').textContent=`4단계 중 ${step}단계`;$('apply').scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});}
 // 시안 미리보기(ENDPOINT 비어 있음)에서는 빈칸이어도 다음 단계로 넘어감. 배포본은 그대로 검사
 $('next').onclick=()=>{if(!ENDPOINT)return show(2);
-  const miss=[!$('name').value.trim()&&'닉네임',!val('gender')&&'성별',!$('year').value&&'출생 연도',!val('job')&&'직업군',val('job')==='기타'&&!$('jobEtc').value.trim()&&'직업',!$('height').value&&'키',!val('drink')&&'음주',!val('religion')&&'종교',val('religion')==='기타'&&!$('religionEtc').value.trim()&&'종교',!$('mbti').value&&'MBTI',!vals('region').length&&!document.querySelector('.grp:checked')&&'거주 또는 근무 지역',...[...document.querySelectorAll('.grp:checked')].map(g=>!document.querySelector(`[data-sub="${g.dataset.grp}"] input:checked`)&&g.dataset.grp+' 지역'),(!$('wantFrom').value||!$('wantTo').value)&&'상대 나이'].filter(Boolean);
-  const short=!miss.length&&$('name').value.trim().length<4;
-  $('err1').textContent=miss.length?miss.join(', ')+'을(를) 입력해 주세요':short?'닉네임은 4글자 이상으로 써 주세요':'';
-  if(!miss.length&&!short)show(2);};
+  const miss=[!$('name').value.trim()&&'닉네임',!val('gender')&&'성별',!$('year').value&&'출생 연도',!val('job')&&'직업군',val('job')==='기타'&&!$('jobEtc').value.trim()&&'직업',!$('height').value&&'키',!val('drink')&&'음주',!val('smoke')&&'흡연',!val('religion')&&'종교',val('religion')==='기타'&&!$('religionEtc').value.trim()&&'종교',!$('mbti').value&&'MBTI',!placeLabel('home')&&'거주 지역',!placeLabel('work')&&'근무 지역',(!$('wantFrom').value||!$('wantTo').value)&&'상대 나이'].filter(Boolean);
+  const short=!miss.length&&$('name').value.trim().length<4;const far=!miss.length&&!regions().length;
+  $('err1').textContent=miss.length?miss.join(', ')+'을(를) 입력해 주세요':short?'닉네임은 4글자 이상으로 써 주세요':far?'지금은 서울·경기·인천에 살거나 일하는 분만 신청할 수 있어요':'';
+  if(!miss.length&&!short&&!far)show(2);};
 // 직업군 '기타'를 고르면 직접 적는 칸을 보여 줌. 상대에게는 적은 직업이 보임
 document.querySelectorAll('input[name=job]').forEach(r=>r.addEventListener('change',()=>{
   const etc=val('job')==='기타';$('jobEtc').hidden=!etc;if(etc)$('jobEtc').focus();else $('jobEtc').value='';}));
@@ -768,22 +802,33 @@ const jobLabel=()=>val('job')==='기타'&&$('jobEtc').value.trim()||val('job');
 const REQ=['adult','unverified','agree','share','notify'];
 $('allAgree').addEventListener('change',()=>REQ.forEach(id=>$(id).checked=$('allAgree').checked));
 REQ.forEach(id=>$(id).addEventListener('change',()=>{$('allAgree').checked=REQ.every(i=>$(i).checked);}));
-// 한 줄 소개·자기소개 칸 아래에 '쓴 글자 / 최대 글자' 표시
+// 자기소개 칸 아래에 '쓴 글자 / 최대 글자' 표시
 // 줄은 글 바로 밑에: 칸 높이를 쓴 만큼(비어 있으면 예시 문장만큼)만 늘림
 const fit=t=>{const ph=!t.value&&t.placeholder;if(ph){t.value=ph;}t.style.height='auto';t.style.height=t.scrollHeight+'px';if(ph)t.value='';};
 document.querySelectorAll('textarea.long[maxlength]').forEach(t=>{const c=document.createElement('p');c.className='cnt';const up=()=>{c.textContent=`${t.value.length} / ${t.maxLength}자`;fit(t);};t.after(c);t.addEventListener('input',up);up();});
 addEventListener('resize',()=>document.querySelectorAll('textarea.long').forEach(fit));
-const regionLabel=()=>vals('region').join(', ');
-// 경기·충청·전라·경상·강원을 누르면 안쪽 칸을 펼치고, 끄면 고른 곳도 지움
-document.querySelectorAll('.grp').forEach(g=>g.addEventListener('change',()=>{const box=document.querySelector(`[data-sub="${g.dataset.grp}"]`);box.hidden=!g.checked;if(!g.checked)box.querySelectorAll('input').forEach(i=>i.checked=false);}));
-const VALUES=['v1','v2','v3','v5'];
-// 연애 스타일: 질문 한 줄씩 "연락은? 틈날 때마다 하는 게 좋아요" (landing-easy.html·me.html 같은 내용)
-const STYLE_Q=['연락은?','쉬는 날에는?','결혼은?','다툼이 생기면?'];
-const STYLE={'틈날 때마다':'틈날 때마다 자주 연락하는 게 좋아요','하루 몇 번':'점심·저녁에 한 번씩 연락하는 게 좋아요','하루 한두 번':'하루 한 번 여유 있게 연락하는 게 좋아요','만날 때 몰아서':'연락보다 만나서 대화하는 게 좋아요',
-  '집에서 충전':'주로 집에서 편하게 쉬어요','가까운 데 산책':'주로 가까운 곳으로 산책 가요','약속 잡고 외출':'주로 약속 잡고 밖에 나가요','여행·액티비티':'주로 여행이나 액티비티를 즐겨요',
-  '1~2년 안에':'1~2년 안에 하고 싶어요','인연이면 언제든':'좋은 인연이면 언제든 하고 싶어요','천천히 생각':'천천히 생각하고 싶어요','아직 모르겠어요':'아직 잘 모르겠어요',
-  '바로 대화':'바로 대화로 풀어요','잠깐 쉬고 대화':'잠깐 쉬었다가 대화해요','시간을 충분히':'충분히 시간을 갖고 이야기해요','글로 정리해서':'생각을 정리해서 카톡으로 이야기해요'};
-const styleLines=vs=>vs.map((v,i)=>{const p=document.createElement('p'),b=document.createElement('b');b.textContent=STYLE_Q[i];p.append(b,' '+(STYLE[v]||v||''));return p;});
+// '그 외 지역'을 고르면 직접 적는 칸을 보여 줌
+['home','work'].forEach(n=>document.querySelectorAll(`input[name=${n}]`).forEach(r=>r.addEventListener('change',()=>{
+  const e=$(n+'Etc'),etc=val(n)==='그 외 지역';e.hidden=!etc;if(etc)e.focus({preventScroll:true});else e.value='';})));
+const placeLabel=n=>val(n)==='그 외 지역'?$(n+'Etc').value.trim():val(n);
+// 매칭에 쓰는 지역: 거주·근무 지역을 합침(같으면 하나, '그 외 지역'은 뺌)
+const regions=()=>[...new Set([val('home'),val('work')])].filter(r=>r&&r!=='그 외 지역');
+const regionLabel=()=>regions().join(', ');
+const VALUES=['v1','v2','v3','v5','n26','n27','n31','n15','n14','n23']; // 서버 EASY_VALUES 순서
+// 연애 질문 10개(서버 EASY_VALUES 순서, 예전 회원은 답한 것만): 질문 한 줄씩 "연락은? 틈날 때마다 하는 게 좋아요" (landing-easy.html·me.html 같은 내용)
+const STYLE=[
+  ['연락은?',{'틈날 때마다':'틈날 때마다 자주 해요','하루 몇 번':'점심·저녁에 한 번씩 해요','하루 한두 번':'하루 한 번 여유 있게 해요','만날 때 몰아서':'만나서 대화하는 게 좋아요'}],
+  ['좋아하는 데이트는?',{'집에서 충전':'집에서 편하게 보내요','가까운 데 산책':'가까운 곳을 산책해요','약속 잡고 외출':'맛집이나 카페에 가요','여행·액티비티':'여행·액티비티를 즐겨요'}],
+  ['결혼은?',{'1~2년 안에':'1~2년 안에 하고 싶어요','인연이면 언제든':'좋은 인연이면 언제든 하고 싶어요','천천히 생각':'천천히 생각하고 싶어요','아직 모르겠어요':'아직 잘 모르겠어요'}],
+  ['다툼이 생기면?',{'바로 대화':'바로 대화로 풀어요','잠깐 쉬고 대화':'잠깐 쉬었다가 대화해요','시간을 충분히':'충분히 시간을 갖고 이야기해요','글로 정리해서':'생각을 정리해서 카톡으로 이야기해요'}],
+  ['만나는 횟수는?',{'되도록 자주':'되도록 자주가 좋아요','일주일에 2~3번':'일주일에 2~3번이 좋아요','일주일에 한 번':'일주일에 한 번이 좋아요','서로 일정에 맞춰':'서로 일정에 맞춰요'}],
+  ['데이트 비용은?',{'번갈아 내요':'번갈아 내요','반반 나눠요':'반반 나눠요','데이트 통장':'데이트 통장을 만들어 써요','여유 있는 쪽이 더':'여유 있는 쪽이 더 내요'}],
+  ['데이트할 때 돈은?',{'알뜰하게 즐겨요':'알뜰하게 즐겨요','정해 둔 만큼만 써요':'정해 둔 만큼만 써요','특별한 날엔 넉넉히':'특별한 날엔 넉넉히 써요','데이트엔 안 아껴요':'데이트엔 안 아껴요'}],
+  ['연인의 술자리는?',{'편하게 다녀와도 돼요':'편하게 다녀와도 돼요','늦어도 연락만 되면 돼요':'늦어도 연락만 되면 돼요','늦지 않게만 귀가하면 돼요':'늦지 않게만 귀가하면 돼요','적을수록 좋아요':'적을수록 좋아요'}],
+  ['종교나 신념이 다르면?',{'달라도 괜찮아요':'달라도 괜찮아요','강요만 없으면 돼요':'강요만 없으면 돼요','비슷하면 좋겠어요':'비슷하면 좋겠어요','꼭 같았으면 해요':'꼭 같았으면 해요'}],
+  ['아이 계획은?',{'꼭 낳고 싶어요':'꼭 낳고 싶어요','상의해서 정해요':'상의해서 정해요','없어도 괜찮아요':'없어도 괜찮아요','아직 모르겠어요':'아직 잘 모르겠어요'}]];
+const STYLE_ORDER=[1,0,4,5,6,7,3,8,2,9]; // 보여 주는 순서 = 신청서 질문 순서
+const styleLines=vs=>STYLE_ORDER.filter(i=>vs[i]).map(i=>{const p=document.createElement('p'),b=document.createElement('b');b.textContent=STYLE[i][0];p.append(b,' '+(STYLE[i][1][vs[i]]||vs[i]));return p;});
 // 닉네임·소개 글에 연락처·SNS를 적어 매칭비 없이 연결하는 걸 막음 (매칭 페이지·서버와 같은 규칙)
 const CONTACT=[/0\s*1\s*[016789](?:[\s.\-]*\d){7,8}/,/\d(?:[\s.\-]*\d){8,}/,/공\s*일\s*공|영\s*일\s*영/,
   /(카톡|카카오톡?|kakao|katalk|인스타(그램)?|insta(gram)?|텔레그램|telegram|라인|위챗|wechat|아이디(?!어)|\bid\b)\s*(아이디|id)?\s*[:은는이가]?\s*@?[a-z][a-z0-9._-]{2,}/i,
@@ -792,11 +837,13 @@ const CONTACT=[/0\s*1\s*[016789](?:[\s.\-]*\d){7,8}/,/\d(?:[\s.\-]*\d){8,}/,/공
 const hasContact=s=>CONTACT.some(r=>r.test(s));
 const PROFILE=['pf1','pf2','pf3','pf4'];
 const profile=()=>PROFILE.map(i=>$(i).value.trim());
-$('next2').onclick=()=>{if(!ENDPOINT)return show(3);const left=VALUES.filter(n=>!val(n)).length+profile().filter(x=>!x).length;
-  const bad=[$('intro').value,...profile()].some(hasContact);
-  $('errV').textContent=left?`${left}개 문항이 남았어요`:bad?'소개 글에는 연락처·SNS 아이디를 쓸 수 없어요':'';if(!left&&!bad)show(3);};
+$('next2').onclick=()=>{if(!ENDPOINT)return show(3);const left=VALUES.filter(n=>!val(n)).length;
+  $('errV').textContent=left?`${left}개 문항이 남았어요`:'';if(!left)show(3);};
+$('next3').onclick=()=>{if(!ENDPOINT)return show(4);const left=profile().filter(x=>!x).length,bad=profile().some(hasContact);
+  $('errP').textContent=left?`${left}개 칸이 남았어요`:bad?'소개 글에는 연락처·SNS 아이디를 쓸 수 없어요':'';if(!left&&!bad)show(4);};
 $('back1').onclick=()=>show(1);
 $('back2').onclick=()=>show(2);
+$('back3').onclick=()=>show(3);
 // 사진은 끼리끼리: 올리면 사진 있는 분끼리(공개 동의 필수), 안 올리면 사진 없는 분끼리. 서버의 '상대 사진 필요'는 이걸로 채움
 function syncPhoto(){const yes=val('myPhoto')==='등록';$('photoNote').hidden=!yes;if(!yes)$('photoShare').checked=false;}
 // 사진: 긴 변 720px JPEG로 줄여 최대 2장 (원본은 보내지 않음)
@@ -846,13 +893,12 @@ function finish(){
   $('kkMsg').textContent=['라이트소개팅',$('year').value&&String($('year').value).slice(2)+'년생',val('gender'),$('name').value.trim()].join('/');
   $('pfName').textContent=$('name').value.trim();
   $('pfMeta').textContent=[val('gender'),$('year').value&&String($('year').value).slice(2)+'년생',jobLabel(),regionLabel()].filter(Boolean).join(' · ');
-  $('pfIntro').textContent=$('intro').value.trim();$('pfIntro').hidden=!$('intro').value.trim();
   $('pfMore').replaceChildren(...['성격','취미·관심사','연애 가치관','매력 포인트'].flatMap((k,i)=>[Object.assign(document.createElement('dt'),{textContent:k}),Object.assign(document.createElement('dd'),{textContent:profile()[i]})]));
   $('pfValues').replaceChildren(...styleLines(VALUES.map(val)));
   $('pfPhoto').textContent=$('photoShare').checked?'사진: 매니저 확인 후 공개':'사진: 공개하지 않음';
   // 완료 화면만 남김: 위 소개(제목·이벤트·카드뉴스)도 숨기고 맨 위로 (새 페이지로 넘어간 것처럼)
   $('apply').hidden=true;document.querySelector('.hero').hidden=true;$('done').hidden=false;scrollTo(0,0);
-  if(!calm)for(let i=0;i<30;i++)petals.push(petal(W/2,H/2,true));}
+  if(!calm)for(let i=0;i<30;i++)flakes.push(flake(W/2,H/2,true));}
 $('apply').addEventListener('submit',async e=>{e.preventDefault();
   if(!ENDPOINT)return finish();
   const c=$('contact').value.trim();
@@ -872,8 +918,8 @@ $('apply').addEventListener('submit',async e=>{e.preventDefault();
   const a=+$('wantFrom').value,b=+$('wantTo').value;
   try{
     // text/plain 본문이라 Apps Script가 CORS 사전 요청 없이 받음
-    const res=await fetch(ENDPOINT,{method:'POST',body:JSON.stringify({form:'easy',name:$('name').value.trim(),gender:val('gender'),job:val('job'),jobEtc:$('jobEtc').value.trim(),year:$('year').value,height:$('height').value,drink:val('drink'),religion:val('religion'),religionEtc:$('religionEtc').value.trim(),mbti:$('mbti').value,region:vals('region'),
-      wantMin:Math.min(a,b),wantMax:Math.max(a,b),values:VALUES.map(val),intro:$('intro').value.trim(),profile:profile(),photos:val('myPhoto')==='등록'?photos.map(p=>p.split(',')[1]):[],share:$('share').checked,photoNeed:val('myPhoto')==='등록'?'필수':'무관',myPhoto:val('myPhoto'),photoShare:$('photoShare').checked,aiFix:val('myPhoto')==='등록'&&$('aiFix').checked,
+    const res=await fetch(ENDPOINT,{method:'POST',body:JSON.stringify({form:'easy',name:$('name').value.trim(),gender:val('gender'),job:val('job'),jobEtc:$('jobEtc').value.trim(),year:$('year').value,height:$('height').value,drink:val('drink'),smoke:val('smoke'),religion:val('religion'),religionEtc:$('religionEtc').value.trim(),mbti:$('mbti').value,region:regions(),home:placeLabel('home'),work:placeLabel('work'),
+      wantMin:Math.min(a,b),wantMax:Math.max(a,b),values:VALUES.map(val),profile:profile(),photos:val('myPhoto')==='등록'?photos.map(p=>p.split(',')[1]):[],share:$('share').checked,photoNeed:val('myPhoto')==='등록'?'필수':'무관',myPhoto:val('myPhoto'),photoShare:$('photoShare').checked,aiFix:val('myPhoto')==='등록'&&$('aiFix').checked,
       channel:'휴대폰',contact:c,kakao,adult:$('adult').checked,unverified:$('unverified').checked,agree:$('agree').checked,notify:$('notify').checked,
       website:$('website').value,ref:location.search.slice(0,200)})});
     const out=await res.json();
