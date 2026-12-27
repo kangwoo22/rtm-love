@@ -436,7 +436,7 @@ function editBox(me){
   const pick=(opts,v,lab)=>{const s=sel(opts,v,lab);if(!v){s.prepend(el('option',{value:'',textContent:'선택해 주세요'}));s.value='';}return s;};
   const styles=STYLE.map(([q,o],i)=>pick(Object.keys(o),me.values[i],q)),smoke=pick(['비흡연','흡연'],me.smoke,'흡연');
   const intro=el('textarea',{className:'pf-in',rows:2,maxLength:50,value:me.intro||'','aria-label':'한 줄 소개'});
-  const pfs=PF_KEYS.map((k,i)=>el('textarea',{className:'pf-in',rows:3,maxLength:50,value:(me.profile||[])[i]||'','aria-label':k}));
+  const pfs=PF_KEYS.map((k,i)=>el('textarea',{className:'pf-in',rows:3,maxLength:100,value:(me.profile||[])[i]||'','aria-label':k}));
   const kakao=el('input',{className:'pf-in',maxLength:21,value:e.kakao||'',autocapitalize:'off',spellcheck:false,'aria-label':'카카오톡 아이디'});
   const er=el('p',{className:'err',role:'alert',style:'white-space:pre-line'});
   const save=el('button',{type:'button',className:'btn',textContent:'저장하기'});
