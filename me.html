@@ -434,7 +434,7 @@ function editBox(me){
   const want=e.want||[1985,1995],wFrom=sel(years,want[0],'이 연도생부터'),wTo=sel(years,want[1],'이 연도생까지');
   // 아직 답하지 않은 새 질문은 '선택해 주세요'(빈 값)로 두고 저장할 수 있음
   const pick=(opts,v,lab)=>{const s=sel(opts,v,lab);if(!v){s.prepend(el('option',{value:'',textContent:'선택해 주세요'}));s.value='';}return s;};
-  const styles=STYLE.map(([q,o],i)=>pick(Object.keys(o),me.values[i],q)),smoke=pick(['비흡연','전자담배','흡연'],me.smoke,'흡연');
+  const styles=STYLE.map(([q,o],i)=>pick(Object.keys(o),me.values[i],q)),smoke=pick(['비흡연','흡연'],me.smoke,'흡연');
   const intro=el('textarea',{className:'pf-in',rows:2,maxLength:50,value:me.intro||'','aria-label':'한 줄 소개'});
   const pfs=PF_KEYS.map((k,i)=>el('textarea',{className:'pf-in',rows:3,maxLength:50,value:(me.profile||[])[i]||'','aria-label':k}));
   const kakao=el('input',{className:'pf-in',maxLength:21,value:e.kakao||'',autocapitalize:'off',spellcheck:false,'aria-label':'카카오톡 아이디'});
