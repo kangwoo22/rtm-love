@@ -164,6 +164,8 @@ footer span{font-family:var(--latin);letter-spacing:.24em;text-transform:upperca
 .photo-pick .btn{text-align:center;box-sizing:border-box;font-size:15px}
 .thumbs{display:flex;gap:8px}
 .thumbs img{width:88px;height:88px;object-fit:cover;border-radius:10px}
+.thumbs button{position:relative;padding:0;border:0;background:none;cursor:pointer;line-height:0}
+.thumbs button::after{content:"✕";position:absolute;top:0;right:0;width:26px;height:26px;border-radius:999px;background:rgba(31,26,36,.72);color:#fff;font-size:13px;line-height:26px;text-align:center}
 .pf-more{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:13px}
 .pf-more dt{color:var(--muted)}
 .pf-more dd{margin:0}
@@ -608,8 +610,8 @@ input[type=text],input[type=tel],select,.long{font-weight:500}
             <div class="note" id="photoNote" hidden>
               <div id="photoPick" class="photo-pick">
                 <span>매니저가 본인 사진인지 확인해요<br>추천 카드에는 보이지 않고,<br><b>질문을 다 주고받은 상대에게만</b> 보여요</span>
-                <label class="btn" for="photoFile">사진 고르기 (2장)</label>
-                <input type="file" id="photoFile" accept="image/*" multiple class="sr">
+                <label class="btn" for="photoFile" id="photoBtn">첫 번째 사진 고르기</label>
+                <input type="file" id="photoFile" accept="image/*" class="sr">
                 <div class="thumbs" id="thumbs"></div>
               </div>
               <label class="consent" for="photoShare"><input type="checkbox" id="photoShare"><span>질문을 다 주고받은 상대에게 내 사진을 보여 주는 데 동의해요 (필수)</span></label>
@@ -874,9 +876,13 @@ function autoTone(x,w,h){const d=x.getImageData(0,0,w,h),p=d.data,n=w*h,src=new 
   x.putImageData(d,0,0);}
 const shrink=f=>new Promise((ok,no)=>{const img=new Image(),u=URL.createObjectURL(f);img.onload=()=>{const k=Math.min(1,720/Math.max(img.width,img.height)),c=document.createElement('canvas');
   c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);const x=c.getContext('2d');x.drawImage(img,0,0,c.width,c.height);autoTone(x,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.82));};img.onerror=()=>no();img.src=u;});
-$('photoFile').addEventListener('change',async e=>{const fs=[...e.target.files].slice(0,2);e.target.value='';$('err2').textContent='';
-  try{photos=await Promise.all(fs.map(shrink));}catch(err){photos=[];$('err2').textContent='사진을 읽지 못했어요. 다른 사진으로 골라 주세요';}
-  $('thumbs').replaceChildren(...photos.map(src=>Object.assign(document.createElement('img'),{src,alt:'고른 사진'})));});
+$('photoFile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('err2').textContent='';
+  try{const p=await shrink(f);if(photos.length<2)photos.push(p);}catch(err){$('err2').textContent='사진을 읽지 못했어요. 다른 사진으로 골라 주세요';}
+  drawPhotos();});
+// 한 장씩 골라 최대 2장. 사진의 ✕를 누르면 빠짐
+function drawPhotos(){$('photoBtn').hidden=photos.length>1;$('photoBtn').textContent=photos.length?'두 번째 사진 고르기':'첫 번째 사진 고르기';
+  $('thumbs').replaceChildren(...photos.map((src,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',`${i+1}번째 사진 빼기`);
+    b.append(Object.assign(document.createElement('img'),{src,alt:''}));b.onclick=()=>{photos.splice(i,1);drawPhotos();};return b;}));}
 document.querySelectorAll('input[name=myPhoto]').forEach(r=>r.addEventListener('change',syncPhoto));
 // 알림톡은 휴대폰 번호로 가서 연락처는 번호 하나로 받음
 // 2026-11-27 사용자: 닉네임은 띄어쓰기 포함 10자까지만. 한글 조합 중엔 maxlength가 한 글자 더 들어갈 수 있어 조합이 끝난 뒤 10자로 자름

@@ -138,6 +138,8 @@ textarea.pf-in{resize:vertical}
 .consent input{width:18px;height:18px;margin-top:3px;accent-color:var(--rose);flex:none}
 .thumbs{display:flex;gap:8px}
 .thumbs img{width:72px;height:72px;object-fit:cover;border-radius:14px}
+.thumbs button{position:relative;padding:0;border:0;background:none;cursor:pointer;line-height:0}
+.thumbs button::after{content:"✕";position:absolute;top:0;right:0;width:26px;height:26px;border-radius:999px;background:rgba(31,26,36,.72);color:#fff;font-size:13px;line-height:26px;text-align:center}
 /* 4단계: 지난 단계 체크, 지금 단계는 그라데이션, 남은 단계는 연분홍 */
 .steps{list-style:none;margin:0;padding:0;display:flex;justify-content:center;gap:18px;text-align:center;font-size:14px;color:var(--muted)}
 .steps b{display:grid;place-items:center;width:26px;height:26px;margin:0 auto 3px;border-radius:50%;font-size:14px;background:var(--blush);color:var(--rose-dk)}
@@ -467,13 +469,17 @@ function editBox(me){
 }
 function photoBox(me){
   let picked=[];
-  const file=el('input',{type:'file',id:'photoFile',accept:'image/*',multiple:true,className:'sr'});
+  const file=el('input',{type:'file',id:'photoFile',accept:'image/*',className:'sr'}),pick=el('label',{className:'btn',htmlFor:'photoFile'});
   const thumbs=el('div',{className:'thumbs'});
   const agree=el('input',{type:'checkbox',id:'photoAgree'}),aiFix=el('input',{type:'checkbox',id:'photoAiFix'});
   const send=el('button',{type:'button',className:'btn',textContent:'사진 올리기',hidden:true});
-  file.onchange=async()=>{const fs=[...file.files].slice(0,2);file.value='';
-    try{picked=await Promise.all(fs.map(shrink));}catch(e){picked=[];$('err').textContent='사진을 읽지 못했어요\n다른 사진으로 골라 주세요';}
-    thumbs.replaceChildren(...picked.map(src=>el('img',{src,alt:'고른 사진'})));send.hidden=!picked.length;};
+  file.onchange=async()=>{const f=file.files[0];file.value='';if(!f)return;$('err').textContent='';
+    try{const p=await shrink(f);if(picked.length<2)picked.push(p);}catch(e){$('err').textContent='사진을 읽지 못했어요\n다른 사진으로 골라 주세요';}
+    draw();};
+  // 한 장씩 골라 최대 2장. 사진의 ✕를 누르면 빠짐
+  const draw=()=>{pick.style.display=picked.length>1?'none':'';pick.textContent=picked.length?'두 번째 사진 고르기':me.photos.length?'사진 바꾸기 (첫 번째 사진)':'첫 번째 사진 고르기';send.hidden=!picked.length;
+    thumbs.replaceChildren(...picked.map((src,i)=>{const b=el('button',{type:'button',ariaLabel:`${i+1}번째 사진 빼기`},el('img',{src,alt:''}));b.onclick=()=>{picked.splice(i,1);draw();};return b;}));};
+  draw();
   send.onclick=async()=>{if(!agree.checked){$('err').textContent='사진 공개에 동의해 주세요';return;}
     send.disabled=true;send.textContent='올리는 중…';$('err').textContent='';
     try{
@@ -482,7 +488,7 @@ function photoBox(me){
     }catch(e){send.disabled=false;send.textContent='사진 올리기';$('err').textContent='올리지 못했어요\n잠시 후 다시 눌러 주세요';}};
   return el('section',{className:'photobox'},el('h2',{textContent:'내 사진'}),
     el('p',{className:'muted',textContent:'매니저가 본인 사진인지 확인해요\n추천 카드에는 보이지 않고, 질문을 다 주고받은 상대에게만 보여요'+(me.photos.length?' 새로 올리면 매니저가 확인할 때까지 지금 사진이 그대로 보여요':'')}),
-    el('label',{className:'btn',htmlFor:'photoFile',textContent:me.photos.length?'사진 바꾸기 (2장)':'사진 고르기 (2장)'}),file,thumbs,
+    pick,file,thumbs,
     el('label',{className:'consent',htmlFor:'photoAgree'},agree,el('span',{textContent:'질문을 다 주고받은 상대에게 내 사진을 보여 주는 데 동의해요'})),
     el('label',{className:'consent',htmlFor:'photoAiFix'},aiFix,el('span',{textContent:'사진을 자연스럽게 다듬는 보정에 동의해요'})),send);
 }
