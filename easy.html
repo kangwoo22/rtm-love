@@ -574,7 +574,7 @@ input[type=text],input[type=tel],select,.long{font-weight:500}
       <div class="panel" id="step3" hidden>
         <div class="stack">
           <h2>나에 대해<br><span class="nw">알려 주세요</span></h2>
-          <p class="hint" style="text-align:center">상대에게 보여 줄 소개 글이에요<br><span class="nw">연락처·SNS 아이디는 쓸 수 없어요</span></p>
+          <p class="hint" style="text-align:center">상대에게 보여 줄 소개 글이에요<br><span class="nw">연락처, SNS 아이디 등 개인정보는 쓸 수 없어요</span></p>
           <div class="field">
             <label for="pf1">🌈 성격 / <span class="nw">나를 표현하는 한마디</span></label>
             <textarea id="pf1" class="long" rows="1" placeholder="예: 처음엔 낯을 가려도 친해지면 장난이 많아요" maxlength="100"></textarea>
@@ -846,7 +846,7 @@ const profile=()=>PROFILE.map(i=>$(i).value.trim());
 $('next2').onclick=()=>{if(!ENDPOINT)return show(3);const left=VALUES.filter(n=>!val(n)).length;
   $('errV').textContent=left?`${left}개 문항이 남았어요`:'';if(!left)show(3);};
 $('next3').onclick=()=>{if(!ENDPOINT)return show(4);const left=profile().filter(x=>!x).length,bad=profile().some(hasContact);
-  $('errP').textContent=left?`${left}개 칸이 남았어요`:bad?'소개 글에는 연락처·SNS 아이디를 쓸 수 없어요':'';if(!left&&!bad)show(4);};
+  $('errP').textContent=left?`${left}개 칸이 남았어요`:bad?'소개 글에는 연락처, SNS 아이디 등 개인정보를 쓸 수 없어요':'';if(!left&&!bad)show(4);};
 $('back1').onclick=()=>show(1);
 $('back2').onclick=()=>show(2);
 $('back3').onclick=()=>show(3);
