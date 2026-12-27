@@ -30,7 +30,7 @@
   --display:"Gowun Batang","Nanum Myeongjo",serif;
   --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
 }
-body{background:linear-gradient(180deg,#FDFAF7 0%,var(--bg) 40%,#F7EFEC 100%);background-color:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.7;overflow-x:hidden;word-break:keep-all}
+body{background:linear-gradient(180deg,#FDFAF7 0%,var(--bg) 40%,#F7EFEC 100%);background-color:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.7;overflow-x:hidden;word-break:keep-all}
 [hidden]{display:none!important}
 .btn:disabled{opacity:.6;cursor:wait}
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
@@ -75,8 +75,8 @@ body{background:linear-gradient(180deg,#FDFAF7 0%,var(--bg) 40%,#F7EFEC 100%);ba
 /* 진행 방법: 아래 신청서 카드와 같은 흰 둥근 카드·그림자, 손글씨 제목, 그라데이션 번호 */
 .how{margin:28px auto 0;max-width:460px;width:100%;box-sizing:border-box;padding:28px 16px 22px;border-radius:28px;background:var(--paper);border:0;box-shadow:var(--shadow);text-align:center}
 .how-k{margin:0 auto;width:max-content;padding:0 .15em;font-family:var(--script);font-size:32px;line-height:1.15;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.how-s{margin:0;font-size:16px;color:var(--muted)}
-.how-t{margin:2px 0 18px;line-height:1.5;font-family:var(--display);font-weight:700;font-size:clamp(16px,5.45vw,22px);white-space:nowrap;color:var(--ink)}
+.how-s{margin:0;font-size:14px;color:var(--muted)}
+.how-t{margin:2px 0 18px;line-height:1.5;font-family:var(--display);font-weight:700;font-size:clamp(16px,5vw,20px);white-space:nowrap;color:var(--ink)}
 .how-t b{background:linear-gradient(transparent 60%,#FBD6E0 60%)}
 /* 진행 순서: 카드뉴스처럼 옆으로 넘김 (지금 카드는 가운데, 양옆 카드가 살짝 보이게) */
 .how-cards{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:4px 0 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -85,17 +85,17 @@ body{background:linear-gradient(180deg,#FDFAF7 0%,var(--bg) 40%,#F7EFEC 100%);ba
 .how-cards::before,.how-cards::after{content:"";flex:0 0 calc(8% - 10px)}
 .how-cards:focus-visible{outline:2px solid var(--rose);outline-offset:-2px}
 .how-card{flex:0 0 84%;box-sizing:border-box;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px 14px 22px;border-radius:22px;background:linear-gradient(160deg,#FFF6F9,#FFE9EF);border:1.5px solid #F8D3DD;text-align:center}
-.how-n{font-size:14px;font-weight:700;letter-spacing:.08em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.how-n{font-size:12px;font-weight:700;letter-spacing:.08em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .how-n i{font-style:normal;opacity:.6}
 /* 실제 매칭 페이지 화면 (how/*.jpg, 고객 여정 me.html 장면을 찍은 것) */
 .how-img{display:block;width:min(200px,62%);height:auto;aspect-ratio:480/780;object-fit:cover;object-position:top;margin:6px 0 8px;border-radius:18px;border:5px solid #fff;box-shadow:0 10px 24px rgba(220,80,110,.18);background:#fff}
-.how-card strong{font-family:var(--display);font-size:20px;font-weight:700;color:var(--ink)}
-.how-d{font-size:clamp(12px,3.92vw,16px);line-height:1.6;color:var(--muted);word-break:keep-all}
+.how-card strong{font-family:var(--display);font-size:18px;font-weight:700;color:var(--ink)}
+.how-d{font-size:clamp(12px,3.6vw,14px);line-height:1.6;color:var(--muted);word-break:keep-all}
 .how-dots{display:flex;justify-content:center;gap:6px;margin-top:12px}
 .how-dots i{width:7px;height:7px;border-radius:999px;background:#FFD6E2;cursor:pointer;transition:width .25s,background .25s}
 .how-dots i.on{width:20px;background:var(--grad)}
-.how-swipe{margin:6px 0 0;font-size:14px;color:var(--muted)}
-.how-who{margin:16px 0 0;padding:12px 14px;border-radius:14px;background:#FFF1F5;font-size:clamp(11px,3.82vw,15px);line-height:1.6;color:var(--ink)}
+.how-swipe{margin:6px 0 0;font-size:12px;color:var(--muted)}
+.how-who{margin:16px 0 0;padding:12px 14px;border-radius:14px;background:#FFF1F5;font-size:clamp(11px,3.5vw,13px);line-height:1.6;color:var(--ink)}
 .how-who b{color:var(--rose-dk)}
 
 /* 신청서 */
@@ -106,21 +106,21 @@ form,.done{position:relative;z-index:1;background:var(--paper);border:1px solid 
 form{display:flex;flex-direction:column;gap:22px}
 .invite{text-align:center;display:flex;flex-direction:column;gap:4px}
 .invite .script{font-family:var(--script);font-size:38px;line-height:1.1;color:var(--rose)}
-.invite p{margin:0;font-family:var(--display);font-size:16px;color:var(--muted)}
+.invite p{margin:0;font-family:var(--display);font-size:14px;color:var(--muted)}
 /* 카드 위에 얹힌 작은 꽃다발 하나 */
 .floral{position:absolute;top:-62px;left:50%;width:150px;transform:translateX(-50%);pointer-events:none;z-index:2}
 .steps{display:flex;justify-content:center;gap:6px}
 .steps i{width:22px;height:2px;border-radius:2px;background:var(--line);transition:background .3s}
 .steps .on{background:var(--rose)}
-h2{font-family:var(--display);font-weight:700;font-size:22px;line-height:1.45;margin:0;text-align:center;text-wrap:balance}
+h2{font-family:var(--display);font-weight:700;font-size:20px;line-height:1.45;margin:0;text-align:center;text-wrap:balance}
 .stack{display:flex;flex-direction:column;gap:22px}
 .field{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;border:0;margin:0;padding:0;min-width:0}
-.field>label,.field>legend{font-family:var(--display);font-weight:700;font-size:17px;padding:0;margin:0 auto}
-.hint{font-size:15px;color:var(--muted);margin:-4px 0 2px}
+.field>label,.field>legend{font-family:var(--display);font-weight:700;font-size:15px;padding:0;margin:0 auto}
+.hint{font-size:13px;color:var(--muted);margin:-4px 0 2px}
 /* fieldset 제목(legend)은 flex gap을 안 받아서 설명이 붙음 → 출생 연도(label+설명)와 같은 간격으로 */
 .field>legend+.hint{margin-top:2px}
 /* 빈칸처럼 밑줄만 */
-input[type=text],input[type=tel],select{font-family:var(--display);font-size:21px;text-align:center;text-align-last:center;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:6px 4px;width:78%;box-sizing:border-box;transition:border-color .2s}
+input[type=text],input[type=tel],select{font-family:var(--display);font-size:19px;text-align:center;text-align-last:center;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:6px 4px;width:78%;box-sizing:border-box;transition:border-color .2s}
 input[type=text]:focus,input[type=tel]:focus,select:focus{border-bottom-color:var(--rose);outline:0}
 input::placeholder{color:rgba(138,127,134,.55)}
 input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,.chip input:focus-visible+span{outline:2px solid var(--rose);outline-offset:2px}
@@ -132,51 +132,51 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,.c
   background-origin:padding-box,border-box;background-clip:padding-box,border-box;background-size:100% 100%,300% 100%;animation:ctaflow 5s linear infinite}
 .chip span{display:block;border-radius:999px;padding:9px 24px;color:var(--muted);transition:color .2s}
 .chip input:checked+span{background-image:linear-gradient(var(--blush),var(--blush)),linear-gradient(90deg,var(--rose),#E3A08F,var(--gold),#E8A9B4,var(--rose));color:var(--rose-dk);font-weight:600}
-.consent{display:flex;gap:10px;align-items:flex-start;font-size:16px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px}
 .consent input{width:18px;height:18px;margin-top:3px;accent-color:var(--rose);flex:none}
-details{font-size:15px;color:var(--muted)}
+details{font-size:13px;color:var(--muted)}
 details summary{cursor:pointer}
 details dl{margin:8px 0 0;display:grid;gap:6px}
 details dt{font-weight:600;color:var(--ink)}
 details dd{margin:0}
-.btn{font:inherit;font-weight:500;font-size:18px;letter-spacing:.04em;border-radius:999px;padding:13px;color:var(--ink);cursor:pointer;width:100%}
+.btn{font:inherit;font-weight:500;font-size:16px;letter-spacing:.04em;border-radius:999px;padding:13px;color:var(--ink);cursor:pointer;width:100%}
 .btn:hover{background-image:linear-gradient(var(--blush),var(--blush)),linear-gradient(90deg,var(--rose),#E3A08F,var(--gold),#E8A9B4,var(--rose))}
-.btn.ghost{background:transparent;border:0;animation:none;color:var(--muted);font-size:16px;padding:4px}
+.btn.ghost{background:transparent;border:0;animation:none;color:var(--muted);font-size:14px;padding:4px}
 @media (prefers-reduced-motion:reduce){.chip span,.btn{animation:none}}
-.err{color:var(--rose-dk);font-size:15px;min-height:1em;margin:0;text-align:center}
+.err{color:var(--rose-dk);font-size:13px;min-height:1em;margin:0;text-align:center}
 .done{text-align:center;display:flex;flex-direction:column;gap:12px;word-break:keep-all}
-.done .lead{color:var(--muted);margin:0;font-size:17px}
-footer{font-size:14px;color:var(--muted);text-align:center;padding-bottom:28px}
+.done .lead{color:var(--muted);margin:0;font-size:15px}
+footer{font-size:12px;color:var(--muted);text-align:center;padding-bottom:28px}
 footer span{font-family:var(--latin);letter-spacing:.24em;text-transform:uppercase}
 .panel{animation:rise .4s ease-out}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.panel{animation:none}}
 /* 긴 선택지는 세로로 한 줄씩, 상대 나이는 두 칸 나란히 */
 .chips.col{flex-direction:column;align-items:stretch;width:100%}
-.chips.col .chip span{padding:11px 16px;font-size:17px}
+.chips.col .chip span{padding:11px 16px;font-size:15px}
 .range{display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
 .range select{width:42%}
-.note{margin:0;padding:12px 14px;border-radius:14px;background:var(--blush);font-size:15px;line-height:1.6;color:var(--ink);text-align:left;display:flex;flex-direction:column;gap:10px}
+.note{margin:0;padding:12px 14px;border-radius:14px;background:var(--blush);font-size:13px;line-height:1.6;color:var(--ink);text-align:left;display:flex;flex-direction:column;gap:10px}
 .consents{display:flex;flex-direction:column;gap:12px}
 /* 사진 고르기: 실제 파일 칸은 숨기고 버튼 모양 라벨로 */
 .sr{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .photo-pick{display:flex;flex-direction:column;gap:10px}
-.photo-pick .btn{text-align:center;box-sizing:border-box;font-size:17px}
+.photo-pick .btn{text-align:center;box-sizing:border-box;font-size:15px}
 .thumbs{display:flex;gap:8px}
 .thumbs img{width:88px;height:88px;object-fit:cover;border-radius:10px}
-.pf-more{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:15px}
+.pf-more{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:13px}
 .pf-more dt{color:var(--muted)}
 .pf-more dd{margin:0}
 /* 완료 화면: 개인 매칭 페이지 링크 */
 .kakao{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:16px;background:var(--blush)}
 .kakao p{margin:0}
-.kk-title{font-family:var(--display);font-size:18px;line-height:1.6}
+.kk-title{font-family:var(--display);font-size:16px;line-height:1.6}
 .kk-title b{color:var(--rose-dk)}
 .kakao img{width:100%;height:auto;border-radius:12px}
-.kk-form{font-size:16px}
+.kk-form{font-size:14px}
 .kk-go{display:block;box-sizing:border-box;text-align:center;text-decoration:none;color:var(--ink)}
-.kk-mine{font-size:15px;color:var(--muted)}
-.kk-mine code{font-family:var(--body);font-size:15px;word-break:break-all;color:var(--ink);font-weight:600;user-select:all}
+.kk-mine{font-size:13px;color:var(--muted)}
+.kk-mine code{font-family:var(--body);font-size:13px;word-break:break-all;color:var(--ink);font-weight:600;user-select:all}
 /* 연애 스타일: 한 줄에 선택지 2개씩 2줄, 제목·안내는 폭에 맞춰 한 줄 */
 /* 연애 질문 앞 번호: 순서대로 자동 */
 #step2{counter-reset:q}#step2 .chip span{text-wrap:balance}
@@ -185,33 +185,33 @@ footer span{font-family:var(--latin);letter-spacing:.24em;text-transform:upperca
 /* 지역: 칩 3개를 한 줄에 */
 .chips.nowrap{flex-wrap:nowrap;gap:6px}
 .chips.nowrap .chip span{padding:9px min(20px,4vw);white-space:nowrap}
-.hint.star{font-size:min(14px,3.49vw);white-space:nowrap;margin-top:-6px}
+.hint.star{font-size:min(12px,3.2vw);white-space:nowrap;margin-top:-6px}
 .chips.regions{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%}
-.chips.regions .chip span{padding:8px 0;font-size:min(15px,3.6vw);letter-spacing:-.02em;white-space:nowrap;text-align:center}
+.chips.regions .chip span{padding:8px 0;font-size:min(13px,3.3vw);letter-spacing:-.02em;white-space:nowrap;text-align:center}
 .chips.jobs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;margin-top:8px}
-.chips.jobs .chip span{padding:8px 2px;font-size:min(16px,3.92vw);white-space:nowrap;text-align:center}
+.chips.jobs .chip span{padding:8px 2px;font-size:min(14px,3.6vw);white-space:nowrap;text-align:center}
 /* 카카오톡 'ID 검색 허용' 안내: 진하게 + 분홍 형광펜 (안 켜면 상대가 못 찾음) */
-.idhl{color:var(--ink);font-size:15px}
+.idhl{color:var(--ink);font-size:13.5px}
 .idhl span{padding:0 2px;background:linear-gradient(transparent 55%,#FBD6E0 55%,#FBD6E0 92%,transparent 92%)}
-.consent.all{padding:13px 14px;border-radius:14px;background:#FFF1F5;font-size:17px;font-weight:700;align-items:center}
+.consent.all{padding:13px 14px;border-radius:14px;background:#FFF1F5;font-size:15px;font-weight:700;align-items:center}
 .consent.all input{margin-top:0}
 .consents.sub{gap:8px;padding:0 4px 0 10px}
-.consents.sub .consent{font-size:14px;color:var(--muted)}
+.consents.sub .consent{font-size:12.5px;color:var(--muted)}
 .consents.sub .consent input{width:16px;height:16px}
-.aiinfo{font-size:14px;margin:-4px 0 0 28px}
+.aiinfo{font-size:12px;margin:-4px 0 0 28px}
 .aiinfo p{margin:6px 0 0;line-height:1.6}
-.aiinfo .ai-who{margin-top:2px;font-size:13px;opacity:.75}
-.hint.safe{font-size:14px;color:var(--rose-dk);margin-top:-2px}
+.aiinfo .ai-who{margin-top:2px;font-size:11px;opacity:.75}
+.hint.safe{font-size:12.5px;color:var(--rose-dk);margin-top:-2px}
 textarea.long{overflow:hidden}
-.cnt{align-self:flex-end;margin:-2px 0 0;font-size:13px;color:var(--muted)}
-.kk-warn{margin:0;padding:12px 10px;border-radius:14px;background:#FFE3E9;border:1.5px solid #F58DA6;color:#C2264B;font-size:17px;font-weight:700;line-height:1.5}
-.kk-warn span{font-size:15px;font-weight:600}
+.cnt{align-self:flex-end;margin:-2px 0 0;font-size:11px;color:var(--muted)}
+.kk-warn{margin:0;padding:12px 10px;border-radius:14px;background:#FFE3E9;border:1.5px solid #F58DA6;color:#C2264B;font-size:15px;font-weight:700;line-height:1.5}
+.kk-warn span{font-size:13px;font-weight:600}
 .chips.two{display:grid;grid-template-columns:1fr 1fr;width:100%;margin-top:8px}  /* 질문과 선택지 사이: 직업군과 같은 틈 */
-.chips.two .chip span{padding:9px 6px;font-size:min(16px,3.92vw);white-space:normal;word-break:keep-all;line-height:1.35;text-align:center;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center}
-h2.one{white-space:nowrap;font-size:min(22px,5.67vw)}
-.hint.one{white-space:nowrap;font-size:min(15px,3.6vw)}
+.chips.two .chip span{padding:9px 6px;font-size:min(14px,3.6vw);white-space:normal;word-break:keep-all;line-height:1.35;text-align:center;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center}
+h2.one{white-space:nowrap;font-size:min(20px,5.2vw)}
+.hint.one{white-space:nowrap;font-size:min(13px,3.3vw)}
 /* 자기소개: 예시가 잘리지 않게 두 줄까지 감싸는 칸 */
-.long{font-family:var(--display);font-size:18px;line-height:1.5;text-align:center;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:6px 4px;width:100%;box-sizing:border-box;resize:none;word-break:keep-all}
+.long{font-family:var(--display);font-size:16px;line-height:1.5;text-align:center;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:6px 4px;width:100%;box-sizing:border-box;resize:none;word-break:keep-all}
 .long:focus{border-bottom-color:var(--rose);outline:0}
 .long::placeholder{color:rgba(138,127,134,.55)}
 /* 완료 화면: 상대에게 보일 내 카드 미리보기 */
@@ -219,13 +219,13 @@ h2.one{white-space:nowrap;font-size:min(22px,5.67vw)}
 .profile p{margin:0}
 /* 긴 낱말도 칸 안에서 줄바꿈 (keep-all이라 띄어쓰기 없는 답이 밖으로 나가지 않게) */
 .profile,.pf-more dd{min-width:0;overflow-wrap:anywhere}
-.pf-style{font-size:16px;line-height:1.6;display:flex;flex-direction:column;gap:4px}
+.pf-style{font-size:14px;line-height:1.6;display:flex;flex-direction:column;gap:4px}
 .pf-style b{color:var(--rose-dk);font-weight:600}
 .pf-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
-.pf-head b{font-family:var(--display);font-size:20px}
-.pf-head span,.pf-photo{font-size:15px;color:var(--muted)}
+.pf-head b{font-family:var(--display);font-size:18px}
+.pf-head span,.pf-photo{font-size:13px;color:var(--muted)}
 .profile .chips{justify-content:flex-start;gap:6px}
-.profile .chips span{font-size:14px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--rose-dk);background:var(--paper)}
+.profile .chips span{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--rose-dk);background:var(--paper)}
 /* ── 분홍 테마 (매칭 페이지와 같은 톤): 연분홍 바탕 + 둥근 흰 카드 + 분홍→빨강 그라데이션 알약. 옛 베이지 테마는 landing-easy.beige-backup.html ── */
 :root{
   --bg:#EAF4FF; --ink:#1F1A24; --muted:#5F6B80; --rose:#EE5F84; --rose-dk:#D94468; --blush:#FCE3E9;
@@ -262,14 +262,14 @@ input[type=text],input[type=tel],select,.long{font-weight:500}
 .profile{border:0;background:#FFF6F9;border-radius:20px}
 /* 완료 화면 '채널 메시지' 상자: 이것을 안 하면 매칭 페이지 링크를 못 받으니 화면에서 가장 눈에 띄게 */
 .kakao{background:#fff;border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--grad) border-box;border-radius:22px;padding:22px 18px;gap:12px;text-align:center;box-shadow:0 14px 30px rgba(220,80,110,.16)}
-.kk-must{align-self:center;background:var(--grad);color:#fff;font-size:14px;font-weight:700;border-radius:999px;padding:3px 12px}
-.kk-title{font-size:20px;font-weight:700;line-height:1.55}
+.kk-must{align-self:center;background:var(--grad);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:3px 12px}
+.kk-title{font-size:18px;font-weight:700;line-height:1.55}
 .kk-hl{padding:0 3px;background:linear-gradient(transparent 55%,#FBD6E0 55%,#FBD6E0 92%,transparent 92%)}
 .kk-go{animation:kkpulse 2.4s ease-in-out infinite}
 @keyframes kkpulse{0%,100%{box-shadow:0 10px 22px rgba(238,95,132,.32)}50%{box-shadow:0 10px 22px rgba(238,95,132,.32),0 0 0 8px rgba(238,95,132,.12)}}
 @media (prefers-reduced-motion:reduce){.kk-go{animation:none}}
 #kkCopy{background:#fff;color:var(--rose-dk);border:1.5px solid #F8D3DD;box-shadow:none}
-.kk-after{text-wrap:balance;margin:2px 0 0;font-size:16px;font-weight:600;color:var(--rose-dk)}
+.kk-after{text-wrap:balance;margin:2px 0 0;font-size:14px;font-weight:600;color:var(--rose-dk)}
 /* 카드 위 꽃다발 대신 매칭 페이지와 같은 3D 편지 아이콘 */
 .floral{display:none}
 .card-ico{position:absolute;top:-56px;left:50%;width:132px;height:100px;transform:translateX(-50%);z-index:2;pointer-events:none}
@@ -301,12 +301,12 @@ input[type=text],input[type=tel],select,.long{font-weight:500}
       <p class="how-s">이렇게 진행돼요</p>
       <p class="how-t">외모보다<br><b>가치관이 먼저</b>인 소개팅</p>
       <div class="how-cards" id="howCards" tabindex="0" aria-label="진행 순서, 옆으로 넘겨 보세요">
-        <div class="how-card" role="group" aria-label="1 / 6"><span class="how-n">STEP 1<i>/6</i></span><img class="how-img" src="how/1.jpg?v=205920ea" alt="신청서 화면" width="480" height="780" loading="lazy" decoding="async"><strong>2분이면 신청 끝</strong><span class="how-d">기본 정보와 연애 질문에 답하면 돼요<br>복잡한 프로필은 필요 없어요</span></div>
-        <div class="how-card" role="group" aria-label="2 / 6"><span class="how-n">STEP 2<i>/6</i></span><img class="how-img" src="how/2.jpg?v=205920ea" alt="추천 화면" width="480" height="780" loading="lazy" decoding="async"><strong>3일에 1명 소개</strong><span class="how-d">사진 없이 프로필·가치관만 보고<br>마음이 가면 '더 알아보고 싶어요'</span></div>
-        <div class="how-card" role="group" aria-label="3 / 6"><span class="how-n">STEP 3<i>/6</i></span><img class="how-img" src="how/3.jpg?v=205920ea" alt="질문 고르는 화면" width="480" height="780" loading="lazy" decoding="async"><strong>묻고 싶은 질문 5개 고르기</strong><span class="how-d">질문 20개 중에 묻고 싶은 걸 골라<br>상대에게 보내요</span></div>
-        <div class="how-card" role="group" aria-label="4 / 6"><span class="how-n">STEP 4<i>/6</i></span><img class="how-img" src="how/4.jpg?v=205920ea" alt="질문 받은 화면" width="480" height="780" loading="lazy" decoding="async"><strong>질문 주고받기</strong><span class="how-d">상대가 답장하면서<br>나에게도 질문을 보내요</span></div>
-        <div class="how-card" role="group" aria-label="5 / 6"><span class="how-n">STEP 5<i>/6</i></span><img class="how-img" src="how/5.jpg?v=205920ea" alt="전체 프로필 화면" width="480" height="780" loading="lazy" decoding="async"><strong>원하면 사진도 확인</strong><span class="how-d">질문을 다 주고받은 뒤에<br>원하시면 사진을 확인할 수 있어요</span><span class="how-d" style="font-size:clamp(9px,2.83vw,12.5px);margin-top:4px;line-height:1.5">※ 사진 등록을 원하지 않는 분은<br>사진이 없는 분들과만 매칭할 수 있어요</span></div>
-        <div class="how-card" role="group" aria-label="6 / 6"><span class="how-n">STEP 6<i>/6</i></span><img class="how-img" src="how/6.jpg?v=205920ea" alt="카카오톡 아이디 화면" width="480" height="780" loading="lazy" decoding="async"><strong>둘 다 원하면 매칭</strong><span class="how-d">서로 매칭을 희망하면<br>카카오톡 아이디를 전달해 드려요</span></div>
+        <div class="how-card" role="group" aria-label="1 / 6"><span class="how-n">STEP 1<i>/6</i></span><img class="how-img" src="how/1.jpg?v=ae4336b4" alt="신청서 화면" width="480" height="780" loading="lazy" decoding="async"><strong>2분이면 신청 끝</strong><span class="how-d">기본 정보와 연애 질문에 답하면 돼요<br>복잡한 프로필은 필요 없어요</span></div>
+        <div class="how-card" role="group" aria-label="2 / 6"><span class="how-n">STEP 2<i>/6</i></span><img class="how-img" src="how/2.jpg?v=ae4336b4" alt="추천 화면" width="480" height="780" loading="lazy" decoding="async"><strong>3일에 1명 소개</strong><span class="how-d">사진 없이 프로필·가치관만 보고<br>마음이 가면 '더 알아보고 싶어요'</span></div>
+        <div class="how-card" role="group" aria-label="3 / 6"><span class="how-n">STEP 3<i>/6</i></span><img class="how-img" src="how/3.jpg?v=ae4336b4" alt="질문 고르는 화면" width="480" height="780" loading="lazy" decoding="async"><strong>묻고 싶은 질문 5개 고르기</strong><span class="how-d">질문 20개 중에 묻고 싶은 걸 골라<br>상대에게 보내요</span></div>
+        <div class="how-card" role="group" aria-label="4 / 6"><span class="how-n">STEP 4<i>/6</i></span><img class="how-img" src="how/4.jpg?v=ae4336b4" alt="질문 받은 화면" width="480" height="780" loading="lazy" decoding="async"><strong>질문 주고받기</strong><span class="how-d">상대가 답장하면서<br>나에게도 질문을 보내요</span></div>
+        <div class="how-card" role="group" aria-label="5 / 6"><span class="how-n">STEP 5<i>/6</i></span><img class="how-img" src="how/5.jpg?v=ae4336b4" alt="전체 프로필 화면" width="480" height="780" loading="lazy" decoding="async"><strong>원하면 사진도 확인</strong><span class="how-d">질문을 다 주고받은 뒤에<br>원하시면 사진을 확인할 수 있어요</span><span class="how-d" style="font-size:clamp(9px,2.6vw,10.5px);margin-top:4px;line-height:1.5">※ 사진 등록을 원하지 않는 분은<br>사진이 없는 분들과만 매칭할 수 있어요</span></div>
+        <div class="how-card" role="group" aria-label="6 / 6"><span class="how-n">STEP 6<i>/6</i></span><img class="how-img" src="how/6.jpg?v=ae4336b4" alt="카카오톡 아이디 화면" width="480" height="780" loading="lazy" decoding="async"><strong>둘 다 원하면 매칭</strong><span class="how-d">서로 매칭을 희망하면<br>카카오톡 아이디를 전달해 드려요</span></div>
       </div>
       <div class="how-dots" id="howDots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <p class="how-swipe">옆으로 넘겨 보세요 →</p>
@@ -625,7 +625,7 @@ input[type=text],input[type=tel],select,.long{font-weight:500}
           </fieldset>
           <fieldset class="field">
             <legend>카카오톡 아이디</legend>
-            <p class="hint">서로 매칭이 되시면<br><span style="white-space:nowrap;font-size:min(15px,3.71vw)">상대에게 카카오톡 아이디를 전달해 드려요</span><br><b class="idhl"><span>카카오톡 설정 › 프로필 관리 › 카카오톡 ID에서</span><br><span>'ID 검색 허용'을 꼭 켜 주세요</span></b></p>
+            <p class="hint">서로 매칭이 되시면<br><span style="white-space:nowrap;font-size:min(13px,3.4vw)">상대에게 카카오톡 아이디를 전달해 드려요</span><br><b class="idhl"><span>카카오톡 설정 › 프로필 관리 › 카카오톡 ID에서</span><br><span>'ID 검색 허용'을 꼭 켜 주세요</span></b></p>
             <input type="text" id="kakaoId" aria-label="카카오톡 아이디" placeholder="카카오톡 아이디" maxlength="21" autocapitalize="off" autocomplete="off" spellcheck="false">
           </fieldset>
           <div class="note">
