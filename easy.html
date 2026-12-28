@@ -62,9 +62,6 @@ body{background:linear-gradient(180deg,#FDFAF7 0%,var(--bg) 40%,#F7EFEC 100%);ba
 @keyframes touch{0%,12%{transform:scaleX(0);opacity:1}45%,88%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
 @media (prefers-reduced-motion:reduce){.touch::before,.touch::after{animation:none}}
 .hero .lead{color:var(--muted);margin:0;font-size:17px}
-.hero .event{margin:4px 0 0;padding:10px 22px;border-radius:24px;background:var(--blush);color:var(--rose-dk);font-size:16px;line-height:1.5}
-.hero .event b{font-weight:700}
-.hero .event .free{font-size:19px;letter-spacing:.02em;background:linear-gradient(transparent 60%,#FFC9D6 60%)}
 .divider{width:1px;height:36px;background:linear-gradient(var(--gold),transparent);margin:6px 0}
 @keyframes ctaflow{from{background-position:0 0,0 0}to{background-position:0 0,300% 0}}
 
@@ -297,8 +294,6 @@ input[type=text],input[type=tel],select,.long{font-weight:500}
     <div class="script" aria-hidden="true"><span class="pen"><span class="txt">with love</span></span><svg class="gh" viewBox="0 0 72 60"><defs><linearGradient id="gflow" x1="0" x2="1" spreadMethod="repeat"><stop offset="0" stop-color="#C9A45C"/><stop offset=".3" stop-color="#E8CF94"/><stop offset=".55" stop-color="#D99A7E"/><stop offset=".8" stop-color="#B8894A"/><stop offset="1" stop-color="#C9A45C"/><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="1 0" dur="3s" repeatCount="indefinite"/></linearGradient></defs><path pathLength="100" d="M0 44C6 46 14 49 24 49C31 45 39 40 42 33C44 28 42 23 37 22C33 21 29 25 27.5 31C27 29 26 26 24 24C20 21 14 24 12 31C10 38 16 44 25 49C30 53 38 54 46 53C54 52 60 49 64 46"/></svg></div>
     <h1>소개팅,<br><b>이제 <span class="touch">질문으로</span> 시작하세요</b></h1>
     <p class="lead">복잡한 프로필 없이 2분 신청.<br>서로 마음이 맞는 상대가 나타나면,<br>인연이 시작됩니다.</p>
-    <p class="event" id="openEvent"><b>🎉 오픈 이벤트</b><br>11/25(수) 낮 12시까지 신청하면<br><b class="free">첫 매칭 무료</b></p>
-    <script>if(Date.now()>=Date.parse('2026-11-25T12:00:00+09:00'))document.getElementById('openEvent').hidden=true</script>
     <div class="divider" aria-hidden="true"></div>
     <div class="how">
       <p class="how-k" aria-hidden="true">How it works</p>
